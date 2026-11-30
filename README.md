@@ -4,7 +4,7 @@
 
 A sourced list of AI trading agents, broker MCP servers, market data APIs, Telegram bots, agent wallets and exchanges. Every fact and score is copied from the [TradingAgentStack](https://tradingagentstack.com) open dataset.
 
-**182 tools.** Dataset generated **2026-11-23**. Newest listing check: **2026-11-23**.
+**190 tools.** Dataset generated **2026-11-30**. Newest listing check: **2026-11-30**.
 
 Not financial advice. Verify details with each vendor before connecting real money.
 
@@ -17,25 +17,25 @@ Not financial advice. Verify details with each vendor before connecting real mon
 - [How scores work](#how-scores-work)
 - [Trade with a bot](#hub-trade)
   - [AI trading agents (6)](#cat-ai_trading_agent)
-  - [AI trading bot platforms (22)](#cat-ai_bot_platform)
+  - [AI trading bot platforms (24)](#cat-ai_bot_platform)
   - [Open-source trading bots (7)](#cat-open_source_bot)
   - [On-chain & DeFi trading agents (10)](#cat-defi_agent)
   - [AI signals & research copilots (10)](#cat-ai_signals)
   - [Copy trading & strategy marketplaces (7)](#cat-copy_trading)
   - [Agent tokens with a product (2)](#cat-agent_token)
 - [Build an AI agent](#hub-build)
-  - [Broker MCP servers (17)](#cat-broker_mcp)
-  - [Market data MCP servers (16)](#cat-data_mcp)
+  - [Broker MCP servers (18)](#cat-broker_mcp)
+  - [Market data MCP servers (17)](#cat-data_mcp)
   - [Agent frameworks (6)](#cat-agent_framework)
-  - [Risk, safety & paper trading (9)](#cat-risk_tool)
+  - [Risk, safety & paper trading (10)](#cat-risk_tool)
   - [AI agent wallets (7)](#cat-agent_wallet)
   - [AI agent payments (7)](#cat-agent_payments)
 - [Markets & infrastructure](#hub-markets)
-  - [Exchanges & brokers for bots (19)](#cat-bot_exchange)
+  - [Exchanges & brokers for bots (20)](#cat-bot_exchange)
   - [Prediction market APIs & agents (9)](#cat-prediction_market)
   - [Broker APIs (4)](#cat-broker_api)
-  - [Market data APIs (12)](#cat-data_api)
-  - [Backtesting (5)](#cat-backtest_platform)
+  - [Market data APIs (13)](#cat-data_api)
+  - [Backtesting (6)](#cat-backtest_platform)
   - [VPS & hosting for bots (7)](#cat-bot_vps)
 - [Sibling projects](#sibling-projects)
 - [Data source and license](#data-source-and-license)
@@ -70,7 +70,7 @@ See [Trade with a bot](https://tradingagentstack.com/trade-with-a-bot/).
 
 <a id="cat-ai_bot_platform"></a>
 
-### AI trading bot platforms (22)
+### AI trading bot platforms (24)
 
 [AI trading bot platforms on TradingAgentStack](https://tradingagentstack.com/ai-trading-bots/)
 
@@ -85,6 +85,7 @@ See [Trade with a bot](https://tradingagentstack.com/trade-with-a-bot/).
 | [Cryptohopper](https://tradingagentstack.com/tool/cryptohopper/) | crypto | live via exchange API or OAuth; paper trading bot included | official | 50% |  |
 | [DeskBot for Robinhood](https://tradingagentstack.com/tool/deskbot-for-robinhood/) | US stocks in your own Robinhood account (stock scalp and stock swing lanes), single-leg long calls and puts for accounts approved for options (option scalp and option swing lanes); no spreads, no option writing, no crypto or futures | live in your own Robinhood account; no practice mode documented (the dashboard pictures on its site use sample data) | official | 30% (partial) |  |
 | [DeskBot for TopstepX](https://tradingagentstack.com/tool/deskbot-for-topstepx/) | futures on TopstepX (a supported futures watchlist; contracts not named on the product page) | runs on TopstepX Trading Combine, Express Funded or Practice (simulated) accounts; Live Funded accounts are not supported; an offline demo with synthetic candles | official | 33% (partial) |  |
+| [Gold Snap](https://tradingagentstack.com/tool/gold-snap/) | XAUUSD (gold) on MetaTrader 5 | live: a purchased copy trades the MT5 broker account it is attached to; the free demo runs only in MT5's Strategy Tester on past prices | official | 44% (partial) |  |
 | [Nova Trading App](https://tradingagentstack.com/tool/nova-trading-app/) | crypto spot (live on KuCoin, Bybit, Bybit EU, Bitget and HTX), crypto futures and long/short strategies (paper only) | every account starts in paper mode; live spot trading through your own exchange account is optional | official | 53% (partial) |  |
 | [Nyria](https://tradingagentstack.com/tool/nyria/) | US stocks and options (option spreads up to 4 legs), crypto | free paper trading (Nyria Paper, Alpaca Paper, Tradier Sandbox); live on Charles Schwab, Tradier, tastytrade and Alpaca | official | 51% (partial) |  |
 | [Option Alpha](https://tradingagentstack.com/tool/option-alpha/) | US options, US stocks | live and paper via connected brokers | official | 53% (partial) |  |
@@ -93,6 +94,7 @@ See [Trade with a bot](https://tradingagentstack.com/trade-with-a-bot/).
 | [Tickeron](https://tradingagentstack.com/tool/tickeron/) | US stocks, ETFs, crypto, forex | virtual and brokerage AI robots | official | 33% (partial) |  |
 | [Trade Ideas (Holly AI)](https://tradingagentstack.com/tool/trade-ideas-holly-ai/) | US stocks, ETFs | live via connected brokers; real-time paper trading | official | 33% (partial) |  |
 | [TradersPost](https://tradingagentstack.com/tool/traderspost/) | US stocks, futures, options, crypto | paper auto-submit free; live auto-submit on paid plans | official | 72% (partial) |  |
+| [Tradeture](https://tradingagentstack.com/tool/tradeture/) | crypto perpetual futures on your own exchange account: Bitunix, OKX, Bitget, Bybit and MEXC (Gate and Binance listed as coming soon) | SIMULATE paper-trading accounts, and live futures trading on your own exchange account through a trade-only API key | official | 58% |  |
 | [tread.fi](https://tradingagentstack.com/tool/tread-fi/) | crypto spot, crypto perpetuals (CEX and perp DEX), prediction markets (Polymarket, Kalshi, Hyperliquid HIP-4) | live trading on your own connected exchange accounts and wallets; pre-trade analytics before you start a bot or algo order | official | 40% (partial) |  |
 | [Trend0x](https://tradingagentstack.com/tool/trend0x/) | crypto on your own exchange account: Bybit, Binance, OKX, WhiteBIT, Bitunix, Gate, Hyperliquid, Coinbase and Revolut X, US stocks and crypto through Alpaca, account reads only: Bitpanda, Gemini and EdgeX (EdgeX live orders need separate delegated signing) | paper runner (simulation) first; live trading on your own exchange account starts only once a launch is confirmed in Trend0x | official | 58% |  |
 | [TrendSpider](https://tradingagentstack.com/tool/trendspider/) | US stocks, ETFs, futures, options, forex, crypto | live via SignalStack to 30+ brokers and exchanges (5 free automated orders/mo); backtesting and forward testing | official | 17% (partial) |  |
@@ -151,7 +153,7 @@ Guide: [Best Telegram trading bots](https://tradingagentstack.com/best-telegram-
 | [LevelFields](https://tradingagentstack.com/tool/levelfields/) | US stocks, options | alerts only | official | 90% |  |
 | [LunarCrush](https://tradingagentstack.com/tool/lunarcrush/) | crypto, stocks | research only | official | 90% |  |
 | [Meridian Engine](https://tradingagentstack.com/tool/meridian-engine/) | Gold and silver, FX (EURUSD), US500 index, Crypto (BTC, ETH) | research only: market analyses by email and a public record; places no orders and connects to no account | official | 90% |  |
-| [Nansen](https://tradingagentstack.com/tool/nansen/) | crypto (on-chain) | live: Trading API since Aug 17, 2026 (spot swaps on Solana and Base, Hyperliquid perps), real funds, no testnet; the MCP tools read data only | official | 70% |  |
+| [Nansen](https://tradingagentstack.com/tool/nansen/) | crypto (on-chain) | live: Trading API since Aug 17, 2026 (spot swaps on Solana, Base, Ethereum, Arbitrum, Polygon and Robinhood Chain, bridging in and out of HyperEVM, Hyperliquid perps), real funds, no testnet; the MCP tools read data only | official | 70% |  |
 | [Prospero.ai](https://tradingagentstack.com/tool/prospero-ai/) | US stocks | research only | official | 90% |  |
 | [Santiment](https://tradingagentstack.com/tool/santiment/) | crypto | research only | official | 90% |  |
 
@@ -190,13 +192,14 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 
 <a id="cat-broker_mcp"></a>
 
-### Broker MCP servers (17)
+### Broker MCP servers (18)
 
 [Broker MCP servers on TradingAgentStack](https://tradingagentstack.com/category/broker-mcp/)
 
 | Tool | Markets | Live or paper | Maintainer | Safety | Agent risk |
 |---|---|---|---|---|---|
 | [Alpaca MCP Server](https://tradingagentstack.com/tool/alpaca-mcp-server/) | US stocks, ETFs, options, crypto, fixed income quotes | live and paper (ALPACA_PAPER_TRADE defaults to true/paper; paper with simulated $100K) | official | 68% |  |
+| [Aries MCP Server](https://tradingagentstack.com/tool/aries-mcp-server/) | US stocks, ETFs, equity, ETF and index options, event contracts (prediction markets) | live and paper: an Aries user can have a simulation (paper trading) account next to the live one, flagged is_sim in the API | official | 33% (partial) |  |
 | [Axi MCP (MT5)](https://tradingagentstack.com/tool/axi-mcp-mt5/) | Axi MT5 account instruments (live prices, candles, positions, orders) | live and demo MT5 accounts; MT4 and Axi trading platform accounts can't connect | official | 75% |  |
 | [B2Trader MCP (B2PRIME)](https://tradingagentstack.com/tool/b2trader-mcp-b2prime/) | forex, crypto spot and crypto perpetual futures, CFDs on indices, commodities, energies and metals, NDFs | live: the full-access endpoint places real orders on your B2Trader account | official | 40% (partial) |  |
 | [CCXT MCP Server](https://tradingagentstack.com/tool/ccxt-mcp-server/) | crypto spot and derivatives on 100+ exchanges via the unified ccxt API, prediction markets (e.g. Polymarket) | live and sandbox/testnet accounts (per exchange); out of the box only public market data; trading must be enabled per account in the config file, and `"trading": true` works only on sandbox/demo accounts (live needs `"trading": "live"`) | official | 85% |  |
@@ -207,7 +210,7 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 | [moomoo MCP](https://tradingagentstack.com/tool/moomoo-mcp/) | quotes, portfolio, orders; HK, US, CN, SG, JP, MY markets (OpenAPI) | Simulated (paper) trading is authorized separately from live trading; paper trading becomes available with market data authorization, so an agent can use paper trading without live trade access. moomoo says its docs may currently be wrong on this (moomoo OpenAPI team, email to TradingAgentStack, 2026-10-26) | official | 58% |  |
 | [NinjaTrader MCP](https://tradingagentstack.com/tool/ninjatrader-mcp/) | futures and event contracts in your NinjaTrader or Tradovate account (contracts, quotes, orders, risk) | Demo (simulated) and Live endpoints | official | 58% |  |
 | [PrimeXBT MCP](https://tradingagentstack.com/tool/primexbt-mcp/) | crypto perpetual futures, CFDs (PXTrader 2.0 accounts) | live and demo accounts on the PXTrader 2.0 platform only | official | 90% |  |
-| [Public Hosted MCP Server](https://tradingagentstack.com/tool/public-hosted-mcp-server/) | Public.com brokerage account | live (real money); no paper or sandbox account: every order is a real order in your Public account (Public, email to TradingAgentStack, 2026-10-26) | official | 28% (partial) |  |
+| [Public Hosted MCP Server](https://tradingagentstack.com/tool/public-hosted-mcp-server/) | Public.com brokerage account, event contracts (prediction markets; buy only through the MCP) | live (real money); no paper or sandbox account: every order is a real order in your Public account (Public, email to TradingAgentStack, 2026-10-26) | official | 28% (partial) |  |
 | [Robinhood Trading MCP](https://tradingagentstack.com/tool/robinhood-trading-mcp/) | equities (long), options, crypto | live, from a dedicated MCP account | official | 71% (partial) |  |
 | [tastytrade MCP Server](https://tradingagentstack.com/tool/tastytrade-mcp-server/) | tastytrade account (orders, quotes) | live by default (connects to production unless TASTYTRADE_ENV=sandbox); sandbox available (no market data, resets every 24 hours) | official | 100% |  |
 | [TradeStation MCP](https://tradingagentstack.com/tool/tradestation-mcp/) | TradeStation execution, market data, account APIs | live | official | 86% (partial) |  |
@@ -216,13 +219,14 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 
 <a id="cat-data_mcp"></a>
 
-### Market data MCP servers (16)
+### Market data MCP servers (17)
 
 [Market data MCP servers on TradingAgentStack](https://tradingagentstack.com/category/data-mcp/)
 
 | Tool | Markets | Live or paper | Maintainer | Safety | Agent risk |
 |---|---|---|---|---|---|
 | [Alpha Vantage MCP](https://tradingagentstack.com/tool/alpha-vantage-mcp/) | stocks (20+ yrs history), quotes, options, forex, crypto, commodities, economic and technical indicators | data only | official | 100% |  |
+| [Bitcoin.com Explorer API and MCP](https://tradingagentstack.com/tool/bitcoin-com-explorer-api-and-mcp/) | Bitcoin blockchain data | data only | official | 90% |  |
 | [CryptoQuant MCP Server](https://tradingagentstack.com/tool/cryptoquant-mcp-server/) | Bitcoin, Ethereum, XRP, TRON, stablecoins, ERC-20 tokens, alts | data only | official | 90% |  |
 | [Databento MCP servers (dbn-go)](https://tradingagentstack.com/tool/databento-mcp-servers-dbn-go/) | Databento datasets | data only | community | 100% |  |
 | [DEBYKO MCP](https://tradingagentstack.com/tool/debyko-mcp/) | crypto perpetual futures and futures data on 19 venues (Binance USD-M, Bybit, OKX, Hyperliquid, dYdX, GMX, Aster, Lighter, Kraken Futures, Deribit and others), spot data on Binance, Bybit and OKX | data only | official | 90% |  |
@@ -256,7 +260,7 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 
 <a id="cat-risk_tool"></a>
 
-### Risk, safety & paper trading (9)
+### Risk, safety & paper trading (10)
 
 [Risk, safety & paper trading on TradingAgentStack](https://tradingagentstack.com/trading-bot-risk-safety-tools/)
 
@@ -267,6 +271,7 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 | [Canopii Trust Index](https://tradingagentstack.com/tool/canopii-trust-index/) | MCP servers (any) | n/a | third-party | 90% |  |
 | [Guardrails AI](https://tradingagentstack.com/tool/guardrails-ai/) | LLM agents (any) | n/a | official | 100% |  |
 | [IBKR Paper Trading Account](https://tradingagentstack.com/tool/ibkr-paper-trading-account/) | stocks, options, futures, forex | paper with $1M simulated buying power | official | 90% |  |
+| [Insight](https://tradingagentstack.com/tool/insight/) | oracle prices and cross-oracle consensus, pre-trade safety checks for swaps and perp orders (EVM chains, Solana, Hyperliquid, Synthetix, Aster, Drift) | n/a (advisory checks; places no trades) | official | 90% |  |
 | [Invariant Guardrails](https://tradingagentstack.com/tool/invariant-guardrails/) | MCP and agent tool calls | n/a | official | 100% |  |
 | [NeMo Guardrails](https://tradingagentstack.com/tool/nemo-guardrails/) | LLM agents (any) | n/a | official | 100% |  |
 | [PolicyGate Capital](https://tradingagentstack.com/tool/policygate-capital/) | orders from any bot or agent | n/a | community | 100% |  |
@@ -297,12 +302,12 @@ See [Build an AI agent](https://tradingagentstack.com/build-an-ai-agent/).
 | Tool | Markets | Live or paper | Maintainer | Safety | Agent risk |
 |---|---|---|---|---|---|
 | [Agent Payments Protocol (AP2)](https://tradingagentstack.com/tool/agent-payments-protocol-ap2/) | card payments (initial version), x402 stablecoin sample | specification, SDK and code samples (v0.2); not a hosted payment service | official | 75% (partial) | 75% (partial) |
-| [Coinbase Agentic Wallet](https://tradingagentstack.com/tool/coinbase-agentic-wallet/) | USDC on Base, Polygon and Solana, ETH, POL and SOL sends, token swaps on Base and Polygon, x402 paid APIs | live; the CLI also supports Base Sepolia and Solana Devnet | official | 55% | 55% |
-| [Gloam](https://tradingagentstack.com/tool/gloam/) | stablecoins (USDC.e, pathUSD, USDT0, USDG and others by network), x402 and MPP payments, private balances on Tempo, Robinhood Chain, Base, Ethereum and Elysium | live on mainnet (beta) on Tempo and Robinhood Chain since Oct 21, 2026 and on Base and Ethereum since Oct 26; Gloam says it is live on Elysium; the MCP server defaults to testnet, so a setup never moves to mainnet by itself | official | 48% | 48% |
+| [Coinbase Agentic Wallet](https://tradingagentstack.com/tool/coinbase-agentic-wallet/) | USDC on Base, Polygon and Solana, ETH, POL and SOL sends, token swaps on Base and Polygon, x402 paid APIs | being retired: Coinbase's agentic-wallet-skills repo marks Agentic Wallet (awal) and Payments MCP deprecated in favour of Wallet MCP, which uses a different wallet; withdraw from the Agentic Wallet app during the 30-day withdrawal window announced with the sunset and don't add funds (no sunset date on an official page read); live; the CLI also supports Base Sepolia and Solana Devnet | official | 55% | 55% |
+| [Gloam](https://tradingagentstack.com/tool/gloam/) | stablecoins (USDC.e, pathUSD, USDT0, USDG and others by network), x402 and MPP payments, private balances on Tempo, Robinhood Chain, Base, Ethereum, Elysium and BNB Chain | live on six mainnets: on Tempo and Robinhood Chain since Oct 21, 2026 and on Base and Ethereum since Oct 26; on Elysium since Nov 9 and BNB Chain since Nov 19; the MCP server defaults to testnet, so a setup never moves to mainnet by itself | official | 48% | 48% |
 | [Lightning Agent Tools](https://tradingagentstack.com/tool/lightning-agent-tools/) | bitcoin over the Lightning Network, L402 pay-per-request APIs | mainnet, plus regtest and testnet setups (local-key mode is meant for testnet, regtest and small-value mainnet) | official | 56% (partial) | 56% (partial) |
 | [Link agent wallet](https://tradingagentstack.com/tool/link-agent-wallet/) | one-time-use cards from your Link wallet, Shared Payment Tokens for Machine Payments Protocol (MPP) merchants | live; US and Canadian Link accounts (link-cli README); link-cli can issue test Shared Payment Tokens for a Stripe sandbox | official | 75% | 75% |
 | [Stripe Issuing for agents](https://tradingagentstack.com/tool/stripe-issuing-for-agents/) | virtual and single-use cards, Shared Payment Tokens for MPP and UCP checkouts, agentic network tokens (Visa, Mastercard) | live, by application (apply in the Stripe Dashboard; platforms contact Stripe); the agents page doesn't mention a test mode | official | 55% | 55% |
-| [x402](https://tradingagentstack.com/tool/x402/) | USDC and other ERC-20 tokens on Base, SPL tokens on Solana, pay-per-request HTTP 402 payments | live on Base and Solana mainnet; testnets on Base Sepolia and Solana Devnet | official | 64% (partial) | 64% (partial) |
+| [x402](https://tradingagentstack.com/tool/x402/) | USDC and other ERC-20 tokens on Base, SPL tokens on Solana, pay-per-request HTTP 402 payments | live; Coinbase's CDP facilitator settles on Base, Polygon, Arbitrum, Monad, World and Solana mainnets, and the x402 docs list many more networks other facilitators support; the x402.org default facilitator supports only testnets (e.g. Base Sepolia, Solana Devnet) | official | 64% (partial) | 64% (partial) |
 
 <a id="hub-markets"></a>
 
@@ -312,7 +317,7 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 
 <a id="cat-bot_exchange"></a>
 
-### Exchanges & brokers for bots (19)
+### Exchanges & brokers for bots (20)
 
 [Exchanges & brokers for bots on TradingAgentStack](https://tradingagentstack.com/crypto-exchanges-for-trading-bots/)
 
@@ -333,10 +338,11 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 | [Hyperliquid](https://tradingagentstack.com/tool/hyperliquid/) | crypto perpetuals, crypto spot (on-chain) | live; public testnet (api.hyperliquid-testnet.xyz) | official | 50% | 50% |
 | [Kraken](https://tradingagentstack.com/tool/kraken/) | crypto spot, crypto futures, xStocks, forex | live; built-in spot and futures paper trading in Kraken CLI (no API key needed) | official | 85% | 85% |
 | [Lighter](https://tradingagentstack.com/tool/lighter/) | crypto perpetuals, crypto spot | live; public testnet (testnet.app.lighter.xyz, settles to Sepolia); a separate Lighter exchange runs on Robinhood Chain with its own endpoints (api.rh.lighter.xyz) | official | 63% | 63% |
+| [Markets.xyz](https://tradingagentstack.com/tool/markets-xyz/) | perpetual futures on Hyperliquid: stocks, indices, FX, commodities, bonds and crypto (HIP-3 markets, up to 50x on some markets), Hyperliquid spot tokens, copy trading of other Markets users (one trade, or Auto Copy of a trader) | live only: Hyperliquid mainnet; the trading API has no testnet | official | 48% | 48% |
 | [OKX](https://tradingagentstack.com/tool/okx/) | crypto spot, crypto perpetuals, futures, options | live; demo trading profile (simulated) supported by the MCP | official | 85% | 85% |
 | [Pacifica](https://tradingagentstack.com/tool/pacifica/) | crypto perpetuals, crypto spot | live; testnet API (the official MCP server defaults to testnet) | official | 62% (partial) | 62% (partial) |
 | [Paradex](https://tradingagentstack.com/tool/paradex/) | crypto perpetuals, crypto options, crypto spot | live; testnet with $1M test USDC per account | official | 68% | 68% |
-| [Veranta MCP (formerly Avantis)](https://tradingagentstack.com/tool/veranta-mcp-formerly-avantis/) | perpetuals on crypto, US stocks and indices, FX, gold and oil | live on Base; testnet paper trading with test USDC | official | 75% | 75% |
+| [Veranta MCP (formerly Avantis)](https://tradingagentstack.com/tool/veranta-mcp-formerly-avantis/) | perpetuals on crypto, US stocks and indices, FX, gold and oil | live on Base; testnet paper trading with test USDC | official | 68% | 68% |
 
 <a id="cat-prediction_market"></a>
 
@@ -371,7 +377,7 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 
 <a id="cat-data_api"></a>
 
-### Market data APIs (12)
+### Market data APIs (13)
 
 [Market data APIs on TradingAgentStack](https://tradingagentstack.com/category/data-api/)
 
@@ -379,6 +385,7 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 |---|---|---|---|---|---|
 | [Alpha Vantage API](https://tradingagentstack.com/tool/alpha-vantage-api/) | stocks, ETFs, mutual funds, indices, options, forex, commodities, economic indicators, news & sentiment | data only | official | 90% |  |
 | [Bitpont Developer API](https://tradingagentstack.com/tool/bitpont-developer-api/) | DeFi market data: Hyperliquid markets, order books and charts; GMX markets; Pendle and Morpho market catalogues; Boros markets; supported Orca, Meteora and Raydium pool detail; the connected credit, vault and Ostium catalogues, with a partner key: account and position reads, and swap route comparisons on supported EVM chains | data only | official | 90% |  |
+| [Clometrix](https://tradingagentstack.com/tool/clometrix/) | crypto price reactions (Bitcoin, Ether and other coins) in the 15 minutes after US and other economic releases, since 2021, economic release calendar | data only | official | 90% |  |
 | [CoinBoss API](https://tradingagentstack.com/tool/coinboss-api/) | crypto derivatives: liquidations, open interest, funding rates, long/short ratios, options, Hyperliquid positions and vaults, ETF flows, stablecoins, exchange balances | data only | official | 90% |  |
 | [CrowdWisdomTrading Setups API](https://tradingagentstack.com/tool/crowdwisdomtrading-setups-api/) | US stocks (trade setups) | data only (no order placement) | official | 90% |  |
 | [Databento](https://tradingagentstack.com/tool/databento/) | US equities, US futures, US options, crypto, FX | data only | official | 90% |  |
@@ -392,7 +399,7 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 
 <a id="cat-backtest_platform"></a>
 
-### Backtesting (5)
+### Backtesting (6)
 
 [Backtesting on TradingAgentStack](https://tradingagentstack.com/category/backtest-platform/)
 
@@ -403,6 +410,7 @@ See [Markets & infrastructure](https://tradingagentstack.com/markets-and-infrast
 | [QuantConnect / LEAN](https://tradingagentstack.com/tool/quantconnect-lean/) | equities, forex, futures, options, crypto | backtest, paper, live | official | 60% |  |
 | [Tactfolio](https://tradingagentstack.com/tool/tactfolio/) | US-listed stocks, ETFs (long only; no crypto, options, forex or CFDs) | backtest, paper and live: strategies run in Tactfolio's own paper account or your Alpaca account (paper or live); Tactfolio recommends starting with Alpaca paper keys | official | 33% (partial) |  |
 | [VectorBT](https://tradingagentstack.com/tool/vectorbt/) | any (bring data) | backtest/research only | official | 90% |  |
+| [Vesper](https://tradingagentstack.com/tool/vesper/) | US stock and ETF options (puts, spreads, covered calls and more), tested on real option quotes since 2016 | backtest and paper tracking only; Vesper itself places no orders (on Pro, your own AI can place its order tickets through your broker's own AI connector) | official | 90% |  |
 
 <a id="cat-bot_vps"></a>
 
