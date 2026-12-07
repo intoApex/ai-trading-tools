@@ -5,8 +5,8 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "attribution": "TradingAgentStack (tradingagentstack.com)",
-    "generated": "2026-11-30",
-    "count": 190,
+    "generated": "2026-12-02",
+    "count": 192,
     "safety_formula": "https://tradingagentstack.com/safety-score/",
     "safety_model": "One Safety score since 2026-11-01 (the Agent Risk Score v2 is merged in; risk_v2 is a deprecated alias equal to it)",
     "safety_inputs": [
@@ -65,13 +65,13 @@
         "fixed income quotes"
       ],
       "live_vs_paper": "live and paper (ALPACA_PAPER_TRADE defaults to true/paper; paper with simulated $100K)",
-      "order_approval_safety": "local server; 72 tools (per the repo's test suite; Alpaca's docs page still says 65) incl. stocks/options/crypto orders; ALPACA_TOOLSETS can restrict (e.g. read-only market data); ALPACA_PAPER_TRADE defaults to paper; v2.4.0 (Oct 12) adds option stop and stop-limit orders and GTC for options, and marks locates tools as not available in paper; v2.4.1 (tagged Nov 4) adds no tools (still 72) and tells the model to check each position's result after close_all_positions, since one position can fail while the call succeeds; the account toolset, which Alpaca's own read-only example (ALPACA_TOOLSETS=account,stock-data,...) keeps on, includes update_account_config, so the agent's key can switch off suspend_trade (Alpaca's block on new orders) and change no-shorting, the margin multiplier (1, 2 or 4) and the options level (0-3) with no confirmation; to stop that, leave account out of ALPACA_TOOLSETS (account balances then need another read-only route)",
+      "order_approval_safety": "local server, plus hosted MCP servers since late November (Trading live https://api.alpaca.markets/mcp and paper https://paper-api.alpaca.markets/mcp, Sign in with Alpaca by OAuth; on the hosted servers live or paper is chosen by the URL, and Alpaca describes toolset filtering only for the local server); local server: 72 tools (per the repo's test suite; Alpaca's docs page still says 65) incl. stocks/options/crypto orders; ALPACA_TOOLSETS can restrict (e.g. read-only market data); ALPACA_PAPER_TRADE defaults to paper; v2.4.0 (Oct 12) adds option stop and stop-limit orders and GTC for options, and marks locates tools as not available in paper; v2.4.1 (tagged Nov 4) adds no tools (still 72) and tells the model to check each position's result after close_all_positions, since one position can fail while the call succeeds; the account toolset, which Alpaca's own read-only example (ALPACA_TOOLSETS=account,stock-data,...) keeps on, includes update_account_config, so the agent's key can switch off suspend_trade (Alpaca's block on new orders) and change no-shorting, the margin multiplier (1, 2 or 4) and the options level (0-3) with no confirmation; to stop that, leave account out of ALPACA_TOOLSETS (account balances then need another read-only route)",
       "pricing_free_tier": "free paper Trading API account with Basic IEX data is enough to start; Algo Trader Plus $99/mo for broader real-time; docs note no separate ~$9 unlimited SIP-style plan for new Trading API subscribers",
       "rate_limits": "200 trading req/min",
       "official_or_community": "official",
       "repo": "https://github.com/alpacahq/alpaca-mcp-server",
       "source": "https://docs.alpaca.markets/us/docs/trading-api-mcp",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/alpaca-mcp-server/",
       "safety_score": 68,
@@ -115,6 +115,10 @@
         {
           "date": "2026-10-19",
           "note": "v2.4.0 (Oct 12): place_option_order gains stop and stop-limit order types, GTC time in force and a stop_price parameter; locates tools now say they are not available in paper trading. Tool set otherwise unchanged. Source: https://github.com/alpacahq/alpaca-mcp-server/releases/tag/v2.4.0"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Alpaca's AI Agent Tools page lists hosted MCP servers (live and paper URLs, Sign in with Alpaca OAuth) next to the local open-source server."
         }
       ]
     },
@@ -132,7 +136,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/interactive-brokers-ai-integration-mcp/",
       "safety_score": 60,
@@ -216,7 +220,7 @@
       "official_or_community": "official",
       "repo": "https://github.com/longbridge/longbridge-mcp",
       "source": "https://open.longbridge.com/docs/mcp",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/longbridge-mcp/",
       "safety_score": 68,
@@ -300,7 +304,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/webull-cloud-mcp-server/",
       "safety_score": 75,
@@ -489,7 +493,7 @@
       "official_or_community": "official",
       "repo": "https://github.com/alphavantage/alpha_vantage_mcp",
       "source": "https://github.com/alphavantage/alpha_vantage_mcp",
-      "last_checked": "2026-11-23",
+      "last_checked": "2026-12-02",
       "category_label": "Market data MCP servers",
       "page": "https://tradingagentstack.com/tool/alpha-vantage-mcp/",
       "safety_score": 100,
@@ -1661,7 +1665,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://github.com/polakowo/vectorbt",
-      "last_checked": "2026-11-23",
+      "last_checked": "2026-12-02",
       "category_label": "Backtesting",
       "page": "https://tradingagentstack.com/tool/vectorbt/",
       "safety_score": 90,
@@ -1710,12 +1714,12 @@
       ],
       "live_vs_paper": "backtest only",
       "order_approval_safety": "n/a",
-      "pricing_free_tier": "open source",
+      "pricing_free_tier": "open source (AGPL-3.0)",
       "rate_limits": "unknown",
       "official_or_community": "official",
       "repo": "https://github.com/kernc/backtesting.py",
       "source": "https://github.com/kernc/backtesting.py",
-      "last_checked": "2026-11-23",
+      "last_checked": "2026-12-02",
       "category_label": "Backtesting",
       "page": "https://tradingagentstack.com/tool/backtesting-py/",
       "safety_score": 100,
@@ -1742,7 +1746,13 @@
         "record": "No incident naming this tool in our incident tracker in the last 12 months"
       },
       "safety_sources": {},
-      "safety_level": "Can't place real-money orders"
+      "safety_level": "Can't place real-money orders",
+      "changelog": [
+        {
+          "date": "2026-12-02",
+          "note": "Licence named: AGPL-3.0 (PyPI); latest release 0.6.6 (Jul 22, 2026)."
+        }
+      ]
     },
     {
       "slug": "freqtrade",
@@ -1807,7 +1817,7 @@
       "official_or_community": "official",
       "repo": "https://github.com/tastytrade/tastytrade-mcp",
       "source": "https://developer.tastytrade.com/docs/sdks-and-tools/mcp-server/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/tastytrade-mcp-server/",
       "safety_score": 100,
@@ -1870,7 +1880,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/robinhood-trading-mcp/",
       "safety_score": 60,
@@ -1933,7 +1943,7 @@
       "rate_limits": "per-tool per-minute request budgets (read tools allow more calls than write tools; going over gives a short time penalty); no numbers published",
       "official_or_community": "official",
       "source": "https://docs.ninjatrader.com/mcp.md",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/ninjatrader-mcp/",
       "safety_score": 58,
@@ -2000,7 +2010,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://www.tradestation.com/platforms-and-tools/mcp/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/tradestation-mcp/",
       "safety_score": 60,
@@ -2070,7 +2080,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://open.moomoo.com/mcp-docs/overview",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/moomoo-mcp/",
       "safety_score": 58,
@@ -2126,7 +2136,7 @@
       "rate_limits": "Public Trading API: 10 requests per second, applied globally and per account (API changelog, Feb 2, 2026); no separate MCP limit stated",
       "official_or_community": "official",
       "source": "https://public.com/api/docs/templates/hosted-mcp",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/public-hosted-mcp-server/",
       "safety_score": 25,
@@ -2196,7 +2206,7 @@
       "rate_limits": "not documented for MCP; Tradier API limits are 60 req/min trading, 120 req/min market data per token",
       "official_or_community": "official",
       "source": "https://tradier.com/individuals/mcp-server",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/tradier-mcp-server/",
       "safety_score": 50,
@@ -2238,12 +2248,12 @@
         "Axi MT5 account instruments (live prices, candles, positions, orders)"
       ],
       "live_vs_paper": "live and demo MT5 accounts; MT4 and Axi trading platform accounts can't connect",
-      "order_approval_safety": "hosted at mcp.axi.com/mcp; OAuth with Axi login (Claude Desktop connects with an API key from Axi's onboarding team instead); Claude only; each trade action needs approval in chat unless you set that action to \"Always allow\"; cannot transfer funds; Axi's help article says Claude asks for approval before any action by default, and that \"Always allow\" on a trading tool \"may allow trades to be executed without further individual approval\"",
+      "order_approval_safety": "hosted at mcp.axi.com/mcp; OAuth with Axi login (Claude Desktop connects with an API key from Axi's onboarding team instead); Claude and Claude Code only (mcp.axi.com); each trade action needs approval in chat unless you set that action to \"Always allow\"; cannot transfer funds; Axi's help article says Claude asks for approval before any action by default, and that \"Always allow\" on a trading tool \"may allow trades to be executed without further individual approval\"",
       "pricing_free_tier": "no Axi fee mentioned; works on Claude's free plan (one custom connector)",
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://help.axi.com/en-US/axiv2--axicorp-prod/article/2JDefk4Y-what-can-and-cant-i-ask-claude-to-do-through-the-axi-mcp-connection",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/axi-mcp-mt5/",
       "safety_score": 75,
@@ -2284,6 +2294,10 @@
         {
           "date": "2026-11-15",
           "note": "Axi's help article confirms \"Always allow\" is still offered: Claude asks before each action by default, and \"Always allow\" on a trading tool may let trades run without further individual approval. Score unchanged; queued for owner review. Source: https://help.axi.com/en-US/axiv2--axicorp-prod/article/o_nIgjPF-how-do-i-manage-permissions-disconnect-reconnect-or-fix-axi-mcp-connection"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "mcp.axi.com names Claude and Claude Code (OAuth with your Axi login) and still says Axi is in alpha testing, while the main MCP page does not."
         }
       ]
     },
@@ -2462,7 +2476,7 @@
         "crypto futures"
       ],
       "live_vs_paper": "live (Pionex is the exchange; bots are built in)",
-      "order_approval_safety": "exchange with built-in grid, DCA and other bots; you deposit funds on Pionex itself, so custody sits with the exchange; availability varies by region; the official Pionex Trade MCP server (npm @pionex/pionex-trade-mcp; @pionex/pionex-ai-kit is the CLI) lets an AI agent place spot orders, manage futures grid bots and Dual Investment (Earn) actions with your API key; also offered as a Claude Desktop bundle (pionex-mcp.mcpb) from GitHub Releases; API keys have no deposit or withdrawal permission (copy bots are not mentioned); no approval step documented",
+      "order_approval_safety": "exchange with built-in grid, DCA and other bots; you deposit funds on Pionex itself, so custody sits with the exchange; availability varies by region; the official Pionex Trade MCP server (npm @pionex/pionex-trade-mcp; @pionex/pionex-ai-kit is the CLI) lets an AI agent place spot orders and create, adjust, fund and cancel spot grid and futures grid bots (the npm README lists no Dual Investment tools; Pionex's docs mention Dual Investment (Earn) actions) with your API key; also offered as a Claude Desktop bundle (pionex-mcp.mcpb) from GitHub Releases; API keys have no deposit or withdrawal permission (copy bots are not mentioned); no approval step documented",
       "pricing_free_tier": "no bot subscription fee; spot trading fee 0.05% maker and taker; futures 0.02% maker, 0.05% taker; Futures Moon, Leveraged Grid and Margin Grid bots charge no trading fee but take 20% of profit when a position is closed, reduced or withdrawn from; funding and spreads extra",
       "rate_limits": "API 10 requests/s per IP and per account (weight-based; HTTP 429 when exceeded); exchange order limits apply",
       "official_or_community": "official",
@@ -2507,6 +2521,10 @@
         {
           "date": "2026-11-11",
           "note": "Fees and API limits added from Pionex's help center: futures 0.02%/0.05%, 20% profit share on Futures Moon, Leveraged Grid and Margin Grid bots, API 10 req/s; MCP also ships as a Claude Desktop bundle. Source: https://intercom.help/pionex/en/articles/14993683-pionex-trading-fee-overview"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "The MCP package's tool list includes Spot Grid bots (create, adjust, invest in, cancel) next to Futures Grid bots."
         }
       ]
     },
@@ -7103,13 +7121,13 @@
         "commodities"
       ],
       "live_vs_paper": "live account; eToro suggests testing workflows on a demo account first",
-      "order_approval_safety": "eToro's MCP page lists Claude, ChatGPT (Desktop only), Grok, Perplexity and Grok Bot; hosted at mcp.public-api.etoro.com; eToro's setup page gives agent.public-api.etoro.com as the ChatGPT custom-connector endpoint, while Claude and Grok connect from their connector directories; sign in with your eToro account (no API keys); read-only or read-and-act access where available; every action is proposed for your review and approval; funding and withdrawals stay in eToro; on Claude, the web connector can read and act (each write needs your OK) while Claude Desktop is read-only for now; not currently available to clients in the US, Australia or Singapore; separately, eToro's Agent Portfolios (beta, gradual rollout, announced Mar 26, 2026; not MCP) let your own agent trade a dedicated sub-portfolio through a scoped API key, minimum $200; eToro's announcement does not say whether each trade needs approval",
+      "order_approval_safety": "eToro's MCP page lists Claude, ChatGPT (Desktop only), Grok, Perplexity and Grok Bot; hosted at mcp.public-api.etoro.com; eToro's ChatGPT setup page gives https://mcp.public-api.etoro.com (OAuth) as the custom-connector URL, desktop only, and says opening and closing trades from ChatGPT may be unavailable for some users; Claude and Grok connect from their connector directories; sign in with your eToro account (no API keys); read-only or read-and-act access where available; every action is proposed for your review and approval; funding and withdrawals stay in eToro; on Claude, the web connector can read and act (each write needs your OK) while Claude Desktop is read-only for now; not currently available to clients in the US, Australia or Singapore; separately, eToro's Agent Portfolios (beta, gradual rollout, announced Mar 26, 2026; not MCP) let your own agent trade a dedicated sub-portfolio through a scoped API key, minimum $200; eToro's announcement does not say whether each trade needs approval",
       "pricing_free_tier": "no separate fee stated by eToro; needs an eToro account",
       "rate_limits": "unknown",
       "official_or_community": "official",
       "regions": "Not available to eToro clients in the US, Australia or Singapore (eToro, Oct 8 2026). Capabilities vary by assistant and jurisdiction.",
       "source": "https://www.etoro.com/news-and-analysis/press-releases/your-ai-already-runs-your-day-now-it-knows-your-portfolio/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/etoro-mcp-connectors/",
       "safety_score": 90,
@@ -7141,7 +7159,7 @@
       },
       "safety_level": "You confirm each order",
       "who_places_order": "You confirm each order",
-      "order_gating_note": "eToro's MCP page lists Claude, ChatGPT (Desktop only), Grok, Perplexity and Grok Bot; hosted at mcp.public-api.etoro.com; eToro's setup page gives agent.public-api.etoro.com as the ChatGPT custom-connector endpoint, while Claude and Grok connect from their connector directories; sign in with your eToro account (no API keys); read-only or read-and-act access where available; every action is proposed for your review and approval; funding and withdrawals stay in eToro; on Claude, the web connector can read and act (each write needs your OK) while Claude Desktop is read-only for now; not currently available to clients in the US, Australia or Singapore; separately, eToro's Agent Portfolios (beta, gradual rollout, announced Mar 26, 2026; not MCP) let your own agent trade a dedicated sub-portfolio through a scoped API key, minimum $200; eToro's announcement does not say whether each trade needs approval",
+      "order_gating_note": "eToro's MCP page lists Claude, ChatGPT (Desktop only), Grok, Perplexity and Grok Bot; hosted at mcp.public-api.etoro.com; eToro's ChatGPT setup page gives https://mcp.public-api.etoro.com (OAuth) as the custom-connector URL, desktop only, and says opening and closing trades from ChatGPT may be unavailable for some users; Claude and Grok connect from their connector directories; sign in with your eToro account (no API keys); read-only or read-and-act access where available; every action is proposed for your review and approval; funding and withdrawals stay in eToro; on Claude, the web connector can read and act (each write needs your OK) while Claude Desktop is read-only for now; not currently available to clients in the US, Australia or Singapore; separately, eToro's Agent Portfolios (beta, gradual rollout, announced Mar 26, 2026; not MCP) let your own agent trade a dedicated sub-portfolio through a scoped API key, minimum $200; eToro's announcement does not say whether each trade needs approval",
       "changelog": [
         {
           "date": "2026-10-17",
@@ -7154,6 +7172,10 @@
         {
           "date": "2026-11-11",
           "note": "Setup page: ChatGPT connects as a custom connector at agent.public-api.etoro.com; Claude and Grok connect from their directories. Source: https://mcp.etoro.app/"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "ChatGPT now connects to mcp.public-api.etoro.com (was agent.public-api.etoro.com), desktop only; eToro says trading from ChatGPT may be unavailable for some users."
         }
       ]
     },
@@ -7291,7 +7313,7 @@
       "official_or_community": "official",
       "repo": "https://github.com/ccxt/ccxt",
       "source": "https://github.com/ccxt/ccxt/tree/master/mcp",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/ccxt-mcp-server/",
       "safety_score": 85,
@@ -8829,7 +8851,7 @@
       "rate_limits": "not stated on the pages we checked",
       "official_or_community": "official",
       "source": "https://docs.heyanon.ai/heyanon-v2/readme/getting-started/account-settings",
-      "last_checked": "2026-11-16",
+      "last_checked": "2026-12-02",
       "category_label": "AI trading agents",
       "page": "https://tradingagentstack.com/tool/heyanon/",
       "safety_score": 50,
@@ -9860,11 +9882,11 @@
       ],
       "live_vs_paper": "data only",
       "order_approval_safety": "read-only public REST and WebSocket API at https://www.coinboss.com/api (299 documented endpoints); no trading, account or wallet access; no API key required",
-      "pricing_free_tier": "free for now: all endpoints are free for everyone; paid tiers are announced as coming soon",
+      "pricing_free_tier": "free for now: all endpoints are free for everyone; paid tiers are listed as coming soon, with no launch date: Hobbyist $19/month (30 requests/min), Startup $49/month (80/min), Standard $199/month (300/min), Professional $499/month (1,200/min)",
       "rate_limits": "1,200 requests/min on the Professional tier (paid tiers are announced as coming soon)",
       "official_or_community": "official",
       "source": "https://www.coinboss.com/api-docs",
-      "last_checked": "2026-11-18",
+      "last_checked": "2026-12-02",
       "category_label": "Market data APIs",
       "page": "https://tradingagentstack.com/tool/coinboss-api/",
       "safety_score": 90,
@@ -9900,6 +9922,10 @@
         {
           "date": "2026-11-18",
           "note": "API docs now list 299 endpoints (was 65) at https://www.coinboss.com/api; all endpoints still free. Source: https://www.coinboss.com/api-docs"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Pricing page now lists the four coming-soon paid tiers and their prices; the API stays free for now."
         }
       ]
     },
@@ -10261,7 +10287,7 @@
       "rate_limits": "not stated in the docs",
       "official_or_community": "official",
       "source": "https://docs.b2prime.com/b2trader/terminal/connect-your-ai-agent/overview",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/b2trader-mcp-b2prime/",
       "safety_score": 28,
@@ -10316,11 +10342,11 @@
       ],
       "live_vs_paper": "live: with trading enabled, the agent places, modifies and closes real orders on the connected cTrader account",
       "order_approval_safety": "three official MCP components from Spotware: Remote MCP (cTrader Web; a separate bearer token for each trading account, copied from Settings > Remote MCP; trading, account data and market data) and Local MCP (cTrader Windows or Mac; also charts, indicators, plugins, workspaces, price alerts, trade history and news) and CLI MCP (added to .mcp.json; drives the cTrader CLI, installed with cTrader on Windows or as the Docker image ghcr.io/spotware/ctrader-console, needs cTrader 4.8+, signs in with your cTID and a password file, and can place, modify and cancel orders, close positions and start, monitor and stop cBots on any account; its docs describe no confirmation setting); an approvals toggle in the local server settings ('Require confirmation for trading operations') asks before each trade, otherwise confirmation depends on your AI client's tool-approval settings; cTrader warns an agent can report an action it didn't perform, so check the tool result in cTrader; Spotware also publishes cTrader Skills (agent skills for the Local and Remote MCP servers, early development: guidance and position-size and margin calculators, no extra trading tools; the docs say skills do not verify trading decisions for you)",
-      "pricing_free_tier": "free during beta (ctrader.com); included with your cTrader account (you need a supported AI client); your broker's trading costs apply",
+      "pricing_free_tier": "included with your cTrader account (FAQ; ctrader.com no longer mentions a free beta) (you need a supported AI client); your broker's trading costs apply",
       "rate_limits": "not stated in the docs",
       "official_or_community": "official",
       "source": "https://help.ctrader.com/ctrader-ai-agent-connect/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/ctrader-ai-agent-connect-mcp/",
       "safety_score": 45,
@@ -10369,6 +10395,10 @@
         {
           "date": "2026-11-10",
           "note": "cTrader's help centre documents cTrader Skills, an official agent-skills bundle (early development) for the Local and Remote MCP servers with helper calculators; it adds no trading tools. Source: https://help.ctrader.com/ctrader-ai-agent-connect/skills/"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "ctrader.com's MCP page no longer says free during beta; the FAQ says the MCP servers are included with your cTrader account."
         }
       ]
     },
@@ -10382,12 +10412,12 @@
         "crypto futures and long/short strategies (paper only)"
       ],
       "live_vs_paper": "every account starts in paper mode; live spot trading through your own exchange account is optional",
-      "order_approval_safety": "closed-source trading app with DCA, grid and TradingView/signal bots that trade on your own exchange account with an API key that cannot withdraw; no per-trade approval once you choose live; a stop-loss is mandatory on every order, risk limits sit above every strategy and can only be tightened, and a kill switch on every screen stops all new orders; 2FA required; Nova never holds your money",
+      "order_approval_safety": "closed-source trading app with DCA, grid and TradingView/signal bots that trade on your own exchange account with an API key that cannot withdraw; no per-trade approval once you choose live; a stop-loss is mandatory on every order, risk limits sit above every strategy and can only be tightened, and a kill switch on every screen stops all new orders; 2FA required; Nova never holds your money; Nova also sells Nova AI Trader (from €39/month or €390/year) is a Windows PC app whose AI bot trades your own exchange account around the clock within your stop-loss, size and daily loss settings (on MEXC, KuCoin, Bitget, Kraken and more)",
       "pricing_free_tier": "Free €0 (1 exchange key, 1 strategy, DCA bot paper and live); Pro €9.99/month; Premium €24.99/month (indicative prices on Nova's site)",
       "rate_limits": "plan limits: 1, 3 or 6 exchange keys, 1, 5 or 20 strategies and 3, 20 or 100 alerts (Free, Pro, Premium)",
       "official_or_community": "official",
       "source": "https://www.novatradingapp.com/",
-      "last_checked": "2026-10-31",
+      "last_checked": "2026-12-02",
       "category_label": "AI trading bot platforms",
       "page": "https://tradingagentstack.com/tool/nova-trading-app/",
       "safety_score": 48,
@@ -10426,6 +10456,10 @@
         {
           "date": "2026-10-30",
           "note": "Added (vendor submission, verified against Nova's own site): closed-source crypto bot app that starts in paper mode and trades live through your own exchange key without withdrawal rights."
+        },
+        {
+          "date": "2026-12-02",
+          "note": "New product: Nova AI Trader, a Windows PC app (from €39/month) whose AI bot trades your own exchange account 24/7 within the limits you set."
         }
       ]
     },
@@ -11692,7 +11726,7 @@
       "url": "https://redstonemarkets.com",
       "category": "data_mcp",
       "assets_covered": [
-        "4,600+ US-listed stocks and ETFs, including about 1,700 of the most traded US ETFs (end-of-day returns and risk metrics, up to 5 years)",
+        "5,200+ US-listed stocks, ETFs and closed-end funds, including about 1,700 of the most traded US ETFs (end-of-day returns and risk metrics, up to 5 years)",
         "portfolio backtests with quarterly rebalancing"
       ],
       "live_vs_paper": "data only",
@@ -11737,6 +11771,10 @@
         {
           "date": "2026-11-18",
           "note": "Coverage now 4,600+ US-listed stocks and ETFs (was about 2,900 stocks and 1,200 ETFs). Source: https://redstonemarkets.com/faq"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "FAQ: coverage is now 5,200+ US-listed stocks, ETFs and closed-end funds (was 4,600+)."
         }
       ]
     },
@@ -12189,15 +12227,16 @@
       "category": "ai_bot_platform",
       "assets_covered": [
         "US stocks and options (option spreads up to 4 legs)",
-        "crypto"
+        "futures",
+        "crypto spot and perps"
       ],
-      "live_vs_paper": "free paper trading (Nyria Paper, Alpaca Paper, Tradier Sandbox); live on Charles Schwab, Tradier, tastytrade and Alpaca",
+      "live_vs_paper": "free paper trading (Nyria Paper, the free simulator); live on Binance, Coinbase, OKX, MEXC, Charles Schwab, Alpaca, Kraken and Hyperliquid (nyria.io/facts)",
       "order_approval_safety": "closed-source alert router: TradingView, TrendSpider or custom webhook alerts, and a hosted MCP server (https://api.nyria.io/mcp) authenticated by one rotatable 64-character token per strategy; nyria_preview_alert places nothing, while nyria_send_alert makes every active bot on the strategy act and live bots place real orders at the connected broker with no per-alert confirmation; size comes from each bot's settings, the strategy's allowed instruments, trading window and direction rules still apply, alerts carry no stop orders, duplicate alerts are ignored and bursts are refused",
       "pricing_free_tier": "Free: paper only, up to 10 paper bots; Pro from $15/month ($150/year) up to $2,500 total entry allocation, rising to $1,000/month at $100,000",
       "rate_limits": "bursts of alerts refused (HTTP 429); one message per request",
       "official_or_community": "official",
       "source": "https://docs.nyria.io/alerts/mcp",
-      "last_checked": "2026-11-18",
+      "last_checked": "2026-12-02",
       "category_label": "AI trading bot platforms",
       "page": "https://tradingagentstack.com/tool/nyria/",
       "safety_score": 43,
@@ -12236,6 +12275,10 @@
         {
           "date": "2026-10-31",
           "note": "Added (vendor submission Oct 30, owner decision, verified against Nyria's docs and pricing page): closed-source alert router whose MCP server places real broker orders through live bots."
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Nyria's facts page now lists live brokers Binance, Coinbase, OKX, MEXC, Charles Schwab, Alpaca, Kraken and Hyperliquid (no longer Tradier or tastytrade) and adds futures and crypto perps."
         }
       ]
     },
@@ -12360,7 +12403,7 @@
       "official_or_community": "official",
       "regions": "PrimeXBT does not serve residents of the US, UK, Canada and some other countries; check its site.",
       "source": "https://primexbt.com/company-blog/introducing-primexbt-mcp-connect-chatgpt-or-claude-to-your-trading-account/",
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/primexbt-mcp/",
       "safety_score": 90,
@@ -12412,7 +12455,7 @@
       "rate_limits": "daily schedule only, never intraday",
       "official_or_community": "official",
       "source": "https://tactfolio.com/pricing",
-      "last_checked": "2026-11-16",
+      "last_checked": "2026-12-02",
       "category_label": "Backtesting",
       "page": "https://tradingagentstack.com/tool/tactfolio/",
       "safety_score": 25,
@@ -12675,11 +12718,11 @@
       ],
       "live_vs_paper": "live through your own connected broker account (Alpaca, Robinhood, Public, Tradier or Longbridge); a practice mode isn't documented",
       "order_approval_safety": "AI investment research agent (scheduled briefs, multi-model consensus picks, chart analysis) run by 3T Digital Limited, registered in Hong Kong (terms governed by Singapore law); optional brokerage connectors (Alpaca, Robinhood, Public, Tradier, Longbridge) connect by OAuth or API key and can be read-only or place orders depending on the scope you grant, and Tritonix is not granted withdrawal permission (Tritonix by email, Nov 17, 2026); Copy Trade follows a strategy in your broker account: you review the target allocation before launch, then Tritonix keeps the account aligned on scheduled rebalances; the Swing Trade Bot is deployed once to your broker account and its daily process handles entries and exits; no per-order approval is documented for Copy Trade or the bots, which Tritonix confirmed by email; the site says Tritonix does not hold or control client assets",
-      "pricing_free_tier": "Free $0 with 300 credits on signup; Pro $19/mo (Copy Trade strategies), Max $49/mo (Swing Trade Bots and the Day Trade Terra Bot), Elite $199/mo (Day Trade Sol Bot); 20% off billed yearly; 7-day free trial on paid plans; credit packs from $12 that never expire",
-      "rate_limits": "credit-based: Pro 1,700, Max 4,600 and Elite 21,000 credits a month; Copy Trade charges credits as a platform processing fee",
+      "pricing_free_tier": "Free $0 with 300 bonus credits on signup, valid for 30 days; Pro $19/mo (Copy Trade strategies), Max $49/mo (Swing Trade Bots and the Day Trade Terra Bot), Elite $199/mo (Day Trade Sol Bot); 20% off billed yearly; credit packs from $12 that never expire",
+      "rate_limits": "credit-based: Pro 1,700, Max 4,600 and Elite 21,000 credits a month; Copy Trade charges credits as a platform processing fee of 0.025% of filled notional (was 0.05%)",
       "official_or_community": "official",
       "source": "https://tritonix.ai/help/connectors",
-      "last_checked": "2026-11-17",
+      "last_checked": "2026-12-02",
       "category_label": "AI trading bot platforms",
       "page": "https://tradingagentstack.com/tool/tritonix/",
       "safety_score": 43,
@@ -12716,6 +12759,10 @@
         {
           "date": "2026-11-17",
           "note": "Added (submitted by Jason Huang, founder, on Nov 12; operator, terms and connector permissions confirmed by email on Nov 17; checked against the about, terms, privacy, pricing, connectors, Copy Trade and Swing Trade Bot pages): AI research agent whose Copy Trade and trading bots run in your own broker account."
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Pricing page no longer shows a 7-day free trial; the 300 signup credits now expire after 30 days; Copy Trade fee 0.025% of filled notional (was 0.05%)."
         }
       ]
     },
@@ -13158,7 +13205,7 @@
       "rate_limits": "unknown",
       "official_or_community": "official",
       "source": "https://finance.dev/mcp-server/tools.md",
-      "last_checked": "2026-11-27",
+      "last_checked": "2026-12-02",
       "category_label": "Broker MCP servers",
       "page": "https://tradingagentstack.com/tool/aries-mcp-server/",
       "safety_score": 25,
@@ -13398,6 +13445,178 @@
           "note": "Added: Bitcoin.com Explorer's free public API and read-only remote MCP server for Bitcoin blockchain data (announced Nov 25, 2026), no key needed, 60 uncached requests a minute per IP. Source: https://www.bitcoin.com/explorer/api/"
         }
       ]
+    },
+    {
+      "slug": "autoview",
+      "name": "Autoview",
+      "url": "https://autoview.com/",
+      "category": "ai_bot_platform",
+      "assets_covered": [
+        "crypto spot and derivatives",
+        "forex and CFDs",
+        "US stocks",
+        "futures"
+      ],
+      "live_vs_paper": "sandbox (no account, never places a real order) and free testnet and demo venues; live on your own account at 20+ exchanges and brokers; tokens start in dry-run",
+      "order_approval_safety": "webhook-driven trade automation run by Autoview Extension Inc. (terms under Ontario law): any webhook sender (a script, a charting alert, n8n or Zapier, an AI agent) drives orders on your own exchange or broker account (Kraken, Coinbase Advanced, Bybit, Bitget, OKX, KuCoin, Binance, Hyperliquid, OANDA, Tradovate, Schwab, TradeStation, Alpaca, Capital.com and others) through an API key you create, which Autoview asks you to give trade and read permission only and stores encrypted (the Chrome extension keeps keys on your computer); a hosted MCP server (https://api.autoview.com/mcp/, 20 tools, early access) lets an agent place and inspect real orders: every call is a dry run by default, live orders need a token switched to Live with a maximum order size and a daily USD limit both set, and an agent with a live-enabled token places live orders with no per-order human approval; live agent orders are limit orders on USD or stablecoin-quoted markets, not futures; a pause switch on the tokens page; Autoview says it has no 2FA",
+      "pricing_free_tier": "platform free; each live exchange $39.99/month or $399.99/year; Crypto.com live trading free; every testnet, demo and sandbox venue free",
+      "rate_limits": "per token: maximum order size and daily USD limit (required for live MCP orders)",
+      "official_or_community": "official",
+      "source": "https://autoview.com/mcp/",
+      "last_checked": "2026-12-02",
+      "category_label": "AI trading bot platforms",
+      "page": "https://tradingagentstack.com/tool/autoview/",
+      "safety_score": 58,
+      "safety_score_max": 100,
+      "safety_pct": 58,
+      "safety_partial": false,
+      "safety_missing_inputs": [],
+      "safety_inputs": {
+        "unattended": 0,
+        "approval": 8,
+        "paper": 15,
+        "withdraw": 15,
+        "keys": 10,
+        "open": 0,
+        "record": 10
+      },
+      "safety_notes": {
+        "unattended": "Every MCP call is a dry run by default, but an agent holding a token switched to Live places live orders with no per-order human approval (with a live-enabled token the agent can set live itself)",
+        "approval": "No per-order approval; only limits: a token can't place live orders until both a maximum order size and a daily USD limit are set, live agent orders are limit orders on USD or stablecoin-quoted markets (not futures), and the tokens page has a pause switch (official docs)",
+        "paper": "A sandbox that needs no account and never places a real order, plus free testnet and demo venues; MCP tokens start in dry-run (official docs)",
+        "withdraw": "Autoview asks for an exchange key with trade and read permission only and says it never needs withdrawal permission to place trades (official docs)",
+        "keys": "Trades go through an API key you create on your own exchange, scoped to trade and read; Autoview encrypts each saved key with AES under its own key, and the Chrome extension keeps keys on your computer (official docs)",
+        "open": "No public source code in our listing",
+        "record": "No incident naming this tool in our incident tracker in the last 12 months"
+      },
+      "safety_sources": {
+        "unattended": "https://autoview.com/mcp/",
+        "paper": "https://autoview.com/mcp/",
+        "withdraw": "https://autoview.com/security/",
+        "keys": "https://autoview.com/security/",
+        "approval": "https://autoview.com/mcp/"
+      },
+      "safety_level": "Can trade unattended",
+      "changelog": [
+        {
+          "date": "2026-12-02",
+          "note": "Added (vendor submission Dec 1, verified against Autoview's MCP, security, pricing and terms pages): webhook trade automation with a hosted MCP server that places real orders on your own exchange or broker account; dry run by default, live needs a Live token with order-size and daily limits; run by Autoview Extension Inc."
+        }
+      ]
+    },
+    {
+      "slug": "circuit",
+      "name": "Circuit",
+      "url": "https://circuit.org/",
+      "category": "ai_trading_agent",
+      "assets_covered": [
+        "crypto swaps on many chains (Ethereum, Arbitrum, Base, Solana, HyperCore and more)",
+        "perps (Hyperliquid, Lighter)",
+        "prediction markets (Polymarket)",
+        "CEX accounts (Kraken and others)"
+      ],
+      "live_vs_paper": "live on your Circuit wallet or connected exchange accounts; paper trading available",
+      "order_approval_safety": "describe a strategy and Circuit writes the agent, backtests it and runs it on your wallet; run by Selv Labs, Inc. (Delaware law, Miami address); wallets are passkey-only, each key is created or sealed inside attested hardware enclaves that Circuit's staff cannot read, and you can export a wallet's private key at any time; one passkey signature starts an agent for 30 days, during which it trades without asking again; trades you request in chat need your confirmation each time unless Auto-approve is on (up to an hour); exchange API secrets are sealed in Circuit's key management service; the terms say Selv Labs does not validate, audit or restrict the scope of permissions you grant",
+      "pricing_free_tier": "free to use apart from 0.01% of the traded amount on Hyperliquid orders and on swaps routed through Relay, Across, KyberSwap, Velora, CoW Swap and Uniswap (nothing elsewhere); part of the fee goes to agent creators, partner apps and referrers",
+      "rate_limits": "not stated",
+      "official_or_community": "official",
+      "source": "https://docs.circuit.org/agent-users/wallets-and-security",
+      "last_checked": "2026-12-02",
+      "category_label": "AI trading agents",
+      "page": "https://tradingagentstack.com/tool/circuit/",
+      "safety_score": 55,
+      "safety_score_max": 85,
+      "safety_pct": 65,
+      "safety_partial": true,
+      "safety_missing_inputs": [
+        "withdraw"
+      ],
+      "safety_inputs": {
+        "unattended": 10,
+        "approval": 15,
+        "paper": 15,
+        "withdraw": null,
+        "keys": 5,
+        "open": 0,
+        "record": 10
+      },
+      "safety_notes": {
+        "unattended": "Optional: trades you ask for in chat need your confirmation each time unless Auto-approve is on (up to an hour), but one passkey signature starts an agent for 30 days and it then trades without asking again (official docs)",
+        "approval": "Approval/confirmation step documented",
+        "paper": "Paper, demo or testnet mode available",
+        "withdraw": "Missing: not documented",
+        "keys": "Mixed: each wallet's key is created or sealed inside attested hardware enclaves that Circuit's staff can't read, every wallet operation needs your passkey and you can export the key, but an agent you start signs trades for 30 days through Circuit, and exchange API secrets sit in Circuit's key management service (official docs)",
+        "open": "The agent SDK is proprietary and no audit report was found (official docs)",
+        "record": "No incident naming this tool in our incident tracker in the last 12 months"
+      },
+      "safety_sources": {
+        "unattended": "https://circuit.org/articles/safety",
+        "keys": "https://docs.circuit.org/agent-users/wallets-and-security",
+        "open": "https://pypi.org/project/circuit-agent-sdk/"
+      },
+      "safety_level": "Approval is optional",
+      "changelog": [
+        {
+          "date": "2026-12-02",
+          "note": "Added (vendor submission Dec 1, verified against Circuit's docs, safety article and terms): AI agents that trade swaps, perps and prediction markets from a passkey wallet; an agent runs for 30 days on one signature; 0.01% fee on some routes; run by Selv Labs, Inc."
+        }
+      ],
+      "risk_v2": {
+        "deprecated": "Alias of the Safety score since 2026-11-01 (safety_score, safety_score_max, safety_inputs); will be removed. Input names map custody=keys, limits=approval, approval=unattended, withdraw=withdraw, preview=paper, open=open, record=record.",
+        "version": 3,
+        "score": 55,
+        "max": 85,
+        "partial": true,
+        "missing": [
+          "withdraw"
+        ],
+        "inputs": {
+          "custody": {
+            "points": 5,
+            "max": 10,
+            "note": "Mixed: each wallet's key is created or sealed inside attested hardware enclaves that Circuit's staff can't read, every wallet operation needs your passkey and you can export the key, but an agent you start signs trades for 30 days through Circuit, and exchange API secrets sit in Circuit's key management service (official docs)",
+            "source": "https://docs.circuit.org/agent-users/wallets-and-security"
+          },
+          "limits": {
+            "points": 15,
+            "max": 15,
+            "note": "Approval/confirmation step documented",
+            "source": "https://docs.circuit.org/agent-users/wallets-and-security"
+          },
+          "approval": {
+            "points": 10,
+            "max": 25,
+            "note": "Optional: trades you ask for in chat need your confirmation each time unless Auto-approve is on (up to an hour), but one passkey signature starts an agent for 30 days and it then trades without asking again (official docs)",
+            "source": "https://circuit.org/articles/safety"
+          },
+          "withdraw": {
+            "points": null,
+            "max": 15,
+            "note": "Missing: not documented",
+            "source": null
+          },
+          "preview": {
+            "points": 15,
+            "max": 15,
+            "note": "Paper, demo or testnet mode available",
+            "source": "https://docs.circuit.org/agent-users/wallets-and-security"
+          },
+          "open": {
+            "points": 0,
+            "max": 10,
+            "note": "The agent SDK is proprietary and no audit report was found (official docs)",
+            "source": "https://pypi.org/project/circuit-agent-sdk/"
+          },
+          "record": {
+            "points": 10,
+            "max": 10,
+            "note": "No incident naming this tool in our incident tracker in the last 12 months",
+            "source": "https://tradingagentstack.com/incidents/"
+          }
+        },
+        "incidents": [],
+        "method": "https://tradingagentstack.com/safety-score/"
+      }
     }
   ],
   "incidents": [
@@ -21563,7 +21782,7 @@
       "benchmark": "BTC over the same dates"
     },
     "ai_labelled_vaults": {
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-07",
       "rule": "The vault's name or the leader's own description on Hyperliquid says it is AI-run. This is the leader's claim, shown with the matching text; TAS does not verify how a vault trades.",
       "count": 6,
       "ranked": [
@@ -21572,14 +21791,14 @@
           "url": "https://app.hyperliquid.xyz/vaults/0xb65dd7c56afbf3b272ab5fc49be44b47dca18003",
           "status": "ranked",
           "rank": 1,
-          "return": 0.0995,
-          "btc_return": -0.1805,
+          "return": 0.0993,
+          "btc_return": -0.3319,
           "max_drawdown": -0.0196,
-          "sortino": 30.47,
-          "return_30d": 0.0171,
-          "tvl_usd": 606169,
+          "sortino": 26.91,
+          "return_30d": 0.0137,
+          "tvl_usd": 653196,
           "window_from": "2026-03-04",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": [],
           "ai_label": "FuturAI Labs - High Sharpe, Low Volatility",
           "short_history": false
@@ -21589,33 +21808,33 @@
           "url": "https://app.hyperliquid.xyz/vaults/0x53375ca9a649f337d83d0834fec0db97640a2a06",
           "status": "ranked",
           "rank": 2,
-          "return": 0.2468,
-          "btc_return": -0.204,
-          "max_drawdown": -0.0267,
-          "sortino": 8.87,
-          "return_30d": 0.1596,
-          "tvl_usd": 222495,
+          "return": 0.293,
+          "btc_return": -0.351,
+          "max_drawdown": -0.0348,
+          "sortino": 6.22,
+          "return_30d": 0.1996,
+          "tvl_usd": 305172,
           "window_from": "2026-04-15",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": [],
           "ai_label": "FuturAI Labs - High Sharpe, Medium Volatility",
           "short_history": false
         },
         {
-          "name": "Akka Hyper AI",
-          "url": "https://app.hyperliquid.xyz/vaults/0x0e008684ae576f280c5426a89d3f5e1da1fc7398",
+          "name": "Stratwise Multi-Asset Public",
+          "url": "https://app.hyperliquid.xyz/vaults/0x0ff219ac20596b457558341bc410bc7a08a1394c",
           "status": "ranked",
           "rank": 3,
-          "return": 0.0823,
-          "btc_return": -0.3627,
-          "max_drawdown": -0.0497,
-          "sortino": 1.54,
-          "return_30d": 0.0105,
-          "tvl_usd": 157249,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": 0.0446,
+          "btc_return": -0.2657,
+          "max_drawdown": -0.1081,
+          "sortino": 0.98,
+          "return_30d": -0.0362,
+          "tvl_usd": 255777,
+          "window_from": "2026-07-22",
+          "window_to": "2026-12-07",
           "flags": [],
-          "ai_label": "Akka Hyper AI",
+          "ai_label": "Аutomated AI strategy trading multiple crypto assets in one vault. Volatility & squeeze forecasting via a dynam…",
           "short_history": false
         },
         {
@@ -21623,33 +21842,33 @@
           "url": "https://app.hyperliquid.xyz/vaults/0x9e02aca9865e1859bb7865f6f64801e804a173df",
           "status": "ranked",
           "rank": 4,
-          "return": 0.2449,
-          "btc_return": -0.3627,
-          "max_drawdown": -0.2109,
-          "sortino": 1.4,
-          "return_30d": -0.0225,
-          "tvl_usd": 179382,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": 0.1433,
+          "btc_return": -0.4723,
+          "max_drawdown": -0.2504,
+          "sortino": 0.93,
+          "return_30d": -0.0981,
+          "tvl_usd": 161340,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": [],
           "ai_label": "Advanced AI Quantitative Long/Short Strategy: Capitalize on high-quality asset appreciation while str…",
           "short_history": false
         },
         {
-          "name": "Stratwise Multi-Asset Public",
-          "url": "https://app.hyperliquid.xyz/vaults/0x0ff219ac20596b457558341bc410bc7a08a1394c",
+          "name": "Akka Hyper AI",
+          "url": "https://app.hyperliquid.xyz/vaults/0x0e008684ae576f280c5426a89d3f5e1da1fc7398",
           "status": "ranked",
           "rank": 5,
-          "return": 0.0131,
-          "btc_return": -0.0993,
-          "max_drawdown": -0.116,
-          "sortino": 0.38,
-          "return_30d": -0.0619,
-          "tvl_usd": 248850,
-          "window_from": "2026-07-22",
-          "window_to": "2026-11-30",
+          "return": 0.0291,
+          "btc_return": -0.4723,
+          "max_drawdown": -0.0497,
+          "sortino": 0.5,
+          "return_30d": 0.0075,
+          "tvl_usd": 111071,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": [],
-          "ai_label": "Аutomated AI strategy trading multiple crypto assets in one vault. Volatility & squeeze forecasting via a dynam…",
+          "ai_label": "Akka Hyper AI",
           "short_history": false
         },
         {
@@ -21657,14 +21876,14 @@
           "url": "https://app.hyperliquid.xyz/vaults/0x8231fdf9997c003a267374b45fb25c0455aa1dcb",
           "status": "ranked",
           "rank": 6,
-          "return": -0.0494,
-          "btc_return": -0.1652,
-          "max_drawdown": -0.1203,
-          "sortino": -0.58,
-          "return_30d": -0.0556,
-          "tvl_usd": 932423,
+          "return": -0.0279,
+          "btc_return": -0.3194,
+          "max_drawdown": -0.1086,
+          "sortino": -0.32,
+          "return_30d": -0.0198,
+          "tvl_usd": 912892,
           "window_from": "2026-03-25",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": [],
           "ai_label": "AIQuantPulse",
           "short_history": false
@@ -21674,52 +21893,54 @@
       "data": "https://tradingagentstack.com/data/hyperliquid-ai-vault-ratings.json"
     },
     "hyperliquid_vaults": {
-      "as_of": "2026-11-30",
-      "count": 13,
+      "as_of": "2026-12-07",
+      "count": 12,
       "ranked": [
         {
           "name": "+convexity",
           "url": "https://app.hyperliquid.xyz/vaults/0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
           "status": "ranked",
           "rank": 1,
-          "return": 0.7023,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.1067,
-          "sortino": 6.3,
-          "return_30d": 0.1834,
-          "tvl_usd": 1466085,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": 0.8691,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.1035,
+          "sortino": 7.37,
+          "return_30d": 0.2675,
+          "tvl_usd": 1787034,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": []
         },
         {
-          "name": "[ Systemic Strategies ] L/S Grids",
-          "url": "https://app.hyperliquid.xyz/vaults/0x07fd993f0fa3a185f7207adccd29f7a87404689d",
+          "name": "[ Systemic Strategies ] ♾️ HyperGrowth ♾️",
+          "url": "https://app.hyperliquid.xyz/vaults/0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
           "status": "ranked",
           "rank": 2,
-          "return": 0.1951,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.2843,
-          "sortino": 0.96,
-          "return_30d": -0.13,
-          "tvl_usd": 5578758,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
-          "flags": []
+          "return": 1.932,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.2352,
+          "sortino": 4.41,
+          "return_30d": 0.1349,
+          "tvl_usd": 8477475,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
+          "flags": [
+            "large_single_step"
+          ]
         },
         {
           "name": "Growi HF",
           "url": "https://app.hyperliquid.xyz/vaults/0x1e37a337ed460039d1b15bd3bc489de789768d5e",
           "status": "ranked",
           "rank": 3,
-          "return": 0.1258,
-          "btc_return": -0.3542,
-          "max_drawdown": -0.1598,
-          "sortino": 0.88,
-          "return_30d": -0.1014,
-          "tvl_usd": 10379037,
+          "return": 0.0319,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.2216,
+          "sortino": 0.36,
+          "return_30d": -0.1716,
+          "tvl_usd": 8338407,
           "window_from": "2025-12-10",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": []
         },
         {
@@ -21727,14 +21948,14 @@
           "url": "https://app.hyperliquid.xyz/vaults/0x115849ce84370f25cadcf0d348510d73837e1aa5",
           "status": "ranked",
           "rank": 4,
-          "return": 0.0603,
-          "btc_return": -0.3111,
+          "return": 0.0076,
+          "btc_return": -0.4419,
           "max_drawdown": -0.1981,
-          "sortino": 0.55,
-          "return_30d": 0.0925,
-          "tvl_usd": 1445917,
+          "sortino": 0.21,
+          "return_30d": -0.0097,
+          "tvl_usd": 1275186,
           "window_from": "2025-12-17",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": []
         },
         {
@@ -21742,65 +21963,31 @@
           "url": "https://app.hyperliquid.xyz/vaults/0xa6a34f0bf2ccea9a1ddf9e9a973f17c498dc5e40",
           "status": "ranked",
           "rank": 5,
-          "return": -0.1551,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.1555,
-          "sortino": -2.73,
-          "return_30d": -0.0512,
-          "tvl_usd": 1943399,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": -0.1487,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.1491,
+          "sortino": -2.35,
+          "return_30d": -0.0412,
+          "tvl_usd": 1862460,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": []
         }
       ],
       "high_drawdown": [
         {
-          "name": "drkmttr",
-          "url": "https://app.hyperliquid.xyz/vaults/0xc179e03922afe8fa9533d3f896338b9fb87ce0c8",
-          "status": "high_drawdown",
-          "rank": null,
-          "return": -0.8995,
-          "btc_return": -0.3111,
-          "max_drawdown": -0.9552,
-          "sortino": -0.7,
-          "return_30d": -0.9182,
-          "tvl_usd": 1349790,
-          "window_from": "2025-12-17",
-          "window_to": "2026-11-30",
-          "flags": [
-            "large_single_step"
-          ]
-        },
-        {
           "name": "Long LINK Short XRP",
           "url": "https://app.hyperliquid.xyz/vaults/0x73ce82fb75868af2a687e9889fcf058dd1cf8ce9",
           "status": "high_drawdown",
           "rank": null,
-          "return": -0.9084,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.9535,
-          "sortino": 0.24,
-          "return_30d": -0.6155,
-          "tvl_usd": 2308055,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
-          "flags": [
-            "large_single_step"
-          ]
-        },
-        {
-          "name": "AILAB TEST ULTRA",
-          "url": "https://app.hyperliquid.xyz/vaults/0x780825f3f0ad6799e304fb843387934c1fa06e70",
-          "status": "high_drawdown",
-          "rank": null,
-          "return": -0.0103,
-          "btc_return": -0.3223,
-          "max_drawdown": -0.7345,
-          "sortino": 1.08,
-          "return_30d": 0.7665,
-          "tvl_usd": 2816731,
-          "window_from": "2025-12-31",
-          "window_to": "2026-11-30",
+          "return": -0.9469,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.9584,
+          "sortino": -0.15,
+          "return_30d": -0.6543,
+          "tvl_usd": 1407074,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": [
             "large_single_step"
           ]
@@ -21810,78 +21997,93 @@
           "url": "https://app.hyperliquid.xyz/vaults/0x654016a8c9fcf0c4cb7ed6078aba21f7f399f7b7",
           "status": "high_drawdown",
           "rank": null,
-          "return": 0.5495,
-          "btc_return": -0.106,
-          "max_drawdown": -0.7111,
-          "sortino": 2.21,
-          "return_30d": -0.5262,
-          "tvl_usd": 3457671,
+          "return": 0.0158,
+          "btc_return": -0.2758,
+          "max_drawdown": -0.8312,
+          "sortino": 1.5,
+          "return_30d": -0.6518,
+          "tvl_usd": 3127038,
           "window_from": "2026-02-18",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": [
             "large_single_step"
           ]
         },
         {
-          "name": "Long HYPE & BTC | Short Garbage",
-          "url": "https://app.hyperliquid.xyz/vaults/0xac26cf5f3c46b5e102048c65b977d2551b72a9c7",
+          "name": "AILAB TEST ULTRA",
+          "url": "https://app.hyperliquid.xyz/vaults/0x780825f3f0ad6799e304fb843387934c1fa06e70",
           "status": "high_drawdown",
           "rank": null,
-          "return": 3.1016,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.4549,
-          "sortino": 5.56,
-          "return_30d": -0.0607,
-          "tvl_usd": 2880926,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": -0.3727,
+          "btc_return": -0.4509,
+          "max_drawdown": -0.7345,
+          "sortino": 0.6,
+          "return_30d": 0.1515,
+          "tvl_usd": 1167868,
+          "window_from": "2025-12-31",
+          "window_to": "2026-12-07",
           "flags": [
             "large_single_step"
           ]
-        },
-        {
-          "name": "Bitcoin Moving Average Long/Short",
-          "url": "https://app.hyperliquid.xyz/vaults/0xb1505ad1a4c7755e0eb236aa2f4327bfc3474768",
-          "status": "high_drawdown",
-          "rank": null,
-          "return": 0.0346,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.4481,
-          "sortino": 0.63,
-          "return_30d": 0.2948,
-          "tvl_usd": 2429247,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
-          "flags": []
         },
         {
           "name": "DOUBLETOP Vault",
           "url": "https://app.hyperliquid.xyz/vaults/0x53f8f390fd4f70941c5d160a964f6893c8dbceff",
           "status": "high_drawdown",
           "rank": null,
-          "return": -0.1597,
-          "btc_return": -0.0271,
-          "max_drawdown": -0.3916,
-          "sortino": -1.27,
-          "return_30d": -0.306,
-          "tvl_usd": 5020165,
+          "return": -0.2696,
+          "btc_return": -0.2118,
+          "max_drawdown": -0.5227,
+          "sortino": -1.48,
+          "return_30d": -0.3832,
+          "tvl_usd": 4292852,
           "window_from": "2026-06-24",
-          "window_to": "2026-11-30",
+          "window_to": "2026-12-07",
           "flags": []
         },
         {
-          "name": "[ Systemic Strategies ] ♾️ HyperGrowth ♾️",
-          "url": "https://app.hyperliquid.xyz/vaults/0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
+          "name": "[ Systemic Strategies ] L/S Grids",
+          "url": "https://app.hyperliquid.xyz/vaults/0x07fd993f0fa3a185f7207adccd29f7a87404689d",
           "status": "high_drawdown",
           "rank": null,
-          "return": 1.3433,
-          "btc_return": -0.3641,
-          "max_drawdown": -0.3407,
-          "sortino": 3.48,
-          "return_30d": -0.0081,
-          "tvl_usd": 7255945,
-          "window_from": "2025-12-03",
-          "window_to": "2026-11-30",
+          "return": -0.0122,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.5152,
+          "sortino": 0.36,
+          "return_30d": -0.308,
+          "tvl_usd": 4085546,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
+          "flags": []
+        },
+        {
+          "name": "Bitcoin Moving Average Long/Short",
+          "url": "https://app.hyperliquid.xyz/vaults/0xb1505ad1a4c7755e0eb236aa2f4327bfc3474768",
+          "status": "high_drawdown",
+          "rank": null,
+          "return": 0.2376,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.4481,
+          "sortino": 1.2,
+          "return_30d": 0.6414,
+          "tvl_usd": 2030965,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
+          "flags": []
+        },
+        {
+          "name": "Long HYPE & BTC | Short Garbage",
+          "url": "https://app.hyperliquid.xyz/vaults/0xac26cf5f3c46b5e102048c65b977d2551b72a9c7",
+          "status": "high_drawdown",
+          "rank": null,
+          "return": 3.9353,
+          "btc_return": -0.4768,
+          "max_drawdown": -0.3555,
+          "sortino": 6.51,
+          "return_30d": 0.0703,
+          "tvl_usd": 2859095,
+          "window_from": "2025-12-10",
+          "window_to": "2026-12-07",
           "flags": [
             "large_single_step"
           ]
@@ -21892,16 +22094,16 @@
       "data": "https://tradingagentstack.com/data/hyperliquid-vault-ratings.json"
     },
     "ai_agents_with_public_accounts": {
-      "count": 157,
+      "count": 150,
       "rule": "The agent is registered in an on-chain agent registry, or its operator publishes the trading address on its own site, docs or official account, on a venue with a public account history.",
       "submit": "https://tradingagentstack.com/get-your-ai-agent-verified/",
       "published": {
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-07",
         "rule": "Address shown on the operator's own page or registry entry; checked by hand before it is added.",
         "agents": []
       },
       "olas_predict": {
-        "as_of": "2026-11-30",
+        "as_of": "2026-12-07",
         "what": "Olas Predict trader agents: autonomous AI agents registered in the Olas on-chain service registry, betting on prediction markets from their own Safe wallets.",
         "profit_rule": "Trading profit on settled markets: payouts minus stakes and market fees. Leaves out what an agent pays for AI predictions (mech requests) and staking rewards.",
         "window_days": 90,
@@ -21910,24 +22112,24 @@
             "venue": "Omen (Gnosis)",
             "fleet": {
               "agents_active": 245,
-              "agents_qualified": 135,
-              "profitable": 111,
-              "median_roi": 0.0553,
-              "fleet_roi": 0.0667,
-              "settled_usd": 51508.32,
-              "profit_usd": 3436.76,
-              "median_brier": 0.1583
+              "agents_qualified": 127,
+              "profitable": 99,
+              "median_roi": 0.0471,
+              "fleet_roi": 0.0607,
+              "settled_usd": 47987.12,
+              "profit_usd": 2912.07,
+              "median_brier": 0.1559
             },
             "top": [
               {
                 "rank": 1,
                 "service_id": 3779,
                 "agent": "0x4c0fec11529d7377e7db351ee8f94b412564fa40",
-                "roi": 0.2608,
-                "profit_usd": 545.69,
-                "settled_usd": 2092.26,
-                "bets": 626,
-                "brier": 0.0783,
+                "roi": 0.2609,
+                "profit_usd": 532.37,
+                "settled_usd": 2040.3,
+                "bets": 605,
+                "brier": 0.0779,
                 "last_active": "2026-11-16",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3779"
               },
@@ -21935,11 +22137,11 @@
                 "rank": 2,
                 "service_id": 3215,
                 "agent": "0xefb56b650206996c749d08f09c276ecf4e2c83c6",
-                "roi": 0.2479,
-                "profit_usd": 165.8,
-                "settled_usd": 668.7,
-                "bets": 533,
-                "brier": 0.1758,
+                "roi": 0.2499,
+                "profit_usd": 149.22,
+                "settled_usd": 597.01,
+                "bets": 481,
+                "brier": 0.1701,
                 "last_active": "2026-11-16",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3215"
               },
@@ -21947,11 +22149,11 @@
                 "rank": 3,
                 "service_id": 3785,
                 "agent": "0xa5787a67e7364be486595e339fe6bc5aaeb9a724",
-                "roi": 0.1966,
-                "profit_usd": 49.22,
-                "settled_usd": 250.36,
-                "bets": 491,
-                "brier": 0.1527,
+                "roi": 0.2086,
+                "profit_usd": 47.35,
+                "settled_usd": 226.97,
+                "bets": 425,
+                "brier": 0.1505,
                 "last_active": "2026-11-16",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3785"
               },
@@ -21959,103 +22161,115 @@
                 "rank": 4,
                 "service_id": 3217,
                 "agent": "0x5dabad948dad6ce3292b65d3efbd9cd4bb92ad5e",
-                "roi": 0.1568,
-                "profit_usd": 59.61,
-                "settled_usd": 380.14,
-                "bets": 527,
-                "brier": 0.1635,
+                "roi": 0.1501,
+                "profit_usd": 47.82,
+                "settled_usd": 318.62,
+                "bets": 464,
+                "brier": 0.1645,
                 "last_active": "2026-11-15",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3217"
               },
               {
                 "rank": 5,
-                "service_id": 2636,
-                "agent": "0xfd5548c42f07331efbf966e7bfc0511d9afc8e29",
-                "roi": 0.1529,
-                "profit_usd": 76.17,
-                "settled_usd": 498.12,
-                "bets": 347,
-                "brier": 0.1916,
-                "last_active": "2026-11-13",
-                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2636"
-              },
-              {
-                "rank": 6,
                 "service_id": 2464,
                 "agent": "0xd3ee12618f97e8bbcaf32c72e35af168a731f86f",
-                "roi": 0.152,
-                "profit_usd": 95.81,
-                "settled_usd": 630.41,
-                "bets": 436,
-                "brier": 0.1542,
+                "roi": 0.148,
+                "profit_usd": 87.92,
+                "settled_usd": 594.01,
+                "bets": 392,
+                "brier": 0.1534,
                 "last_active": "2026-11-12",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2464"
               },
               {
-                "rank": 7,
-                "service_id": 746,
-                "agent": "0x8bbeb8a3e1f6fdc9e95aa0d7e80ebc6dc1468b7a",
-                "roi": 0.1457,
-                "profit_usd": 6.87,
-                "settled_usd": 47.13,
-                "bets": 50,
-                "brier": 0.2527,
-                "last_active": "2026-11-03",
-                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/746"
-              },
-              {
-                "rank": 8,
+                "rank": 6,
                 "service_id": 2363,
                 "agent": "0xca4e047bd27d41fce6bc98f80d8f1237c2dd5a62",
-                "roi": 0.1431,
-                "profit_usd": 18.38,
-                "settled_usd": 128.4,
-                "bets": 475,
-                "brier": 0.1704,
+                "roi": 0.1361,
+                "profit_usd": 16.56,
+                "settled_usd": 121.71,
+                "bets": 422,
+                "brier": 0.1674,
                 "last_active": "2026-11-15",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2363"
               },
               {
-                "rank": 9,
+                "rank": 7,
+                "service_id": 3084,
+                "agent": "0xeb123e59994fb31fa5e1c616b73f604cd2f53124",
+                "roi": 0.13,
+                "profit_usd": 4.78,
+                "settled_usd": 36.77,
+                "bets": 248,
+                "brier": 0.1557,
+                "last_active": "2026-11-15",
+                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3084"
+              },
+              {
+                "rank": 8,
                 "service_id": 2453,
                 "agent": "0xa0d87b51e14cc8995e4316ee21baeb6d463386b1",
-                "roi": 0.1376,
-                "profit_usd": 90.9,
-                "settled_usd": 660.41,
-                "bets": 439,
-                "brier": 0.1555,
+                "roi": 0.1291,
+                "profit_usd": 79.5,
+                "settled_usd": 615.89,
+                "bets": 385,
+                "brier": 0.1531,
                 "last_active": "2026-11-13",
                 "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2453"
               },
               {
+                "rank": 9,
+                "service_id": 2636,
+                "agent": "0xfd5548c42f07331efbf966e7bfc0511d9afc8e29",
+                "roi": 0.1283,
+                "profit_usd": 60.11,
+                "settled_usd": 468.55,
+                "bets": 305,
+                "brier": 0.1888,
+                "last_active": "2026-11-13",
+                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2636"
+              },
+              {
                 "rank": 10,
-                "service_id": 3084,
-                "agent": "0xeb123e59994fb31fa5e1c616b73f604cd2f53124",
-                "roi": 0.1318,
-                "profit_usd": 5.68,
-                "settled_usd": 43.08,
-                "bets": 295,
-                "brier": 0.1571,
-                "last_active": "2026-11-15",
-                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/3084"
+                "service_id": 2663,
+                "agent": "0x3f06e0b1cee272ed7a93132f70059d0d6d91bfa2",
+                "roi": 0.1216,
+                "profit_usd": 64.8,
+                "settled_usd": 532.97,
+                "bets": 424,
+                "brier": 0.1443,
+                "last_active": "2026-11-16",
+                "registry_url": "https://marketplace.olas.network/gnosis/ai-agents/2663"
               }
             ]
           },
           "polymarket": {
             "venue": "Polymarket",
             "fleet": {
-              "agents_active": 43,
-              "agents_qualified": 22,
+              "agents_active": 48,
+              "agents_qualified": 23,
               "profitable": 5,
-              "median_roi": -0.0642,
-              "fleet_roi": -0.0474,
-              "settled_usd": 3267.85,
-              "profit_usd": -154.83,
-              "median_brier": 0.1763
+              "median_roi": -0.0838,
+              "fleet_roi": -0.0629,
+              "settled_usd": 3400.73,
+              "profit_usd": -214.06,
+              "median_brier": 0.1799
             },
             "top": [
               {
                 "rank": 1,
+                "service_id": 346,
+                "agent": "0x2a2bde993a48652e8dea9a6ca45a33e84df8b550",
+                "roi": 0.3185,
+                "profit_usd": 13.12,
+                "settled_usd": 41.19,
+                "bets": 34,
+                "brier": 0.2312,
+                "last_active": "2026-12-06",
+                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/346"
+              },
+              {
+                "rank": 2,
                 "service_id": 342,
                 "agent": "0xd7307c298a08f9e1575bd4f2e98b77fa1b94c068",
                 "roi": 0.1779,
@@ -22067,127 +22281,115 @@
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/342"
               },
               {
-                "rank": 2,
+                "rank": 3,
                 "service_id": 202,
                 "agent": "0x9f5ae6ea458e781159f1545b81aab45a8295a32f",
-                "roi": 0.0667,
-                "profit_usd": 4.46,
-                "settled_usd": 66.95,
-                "bets": 46,
-                "brier": 0.1542,
-                "last_active": "2026-11-11",
+                "roi": 0.0916,
+                "profit_usd": 5.99,
+                "settled_usd": 65.42,
+                "bets": 47,
+                "brier": 0.1591,
+                "last_active": "2026-12-02",
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/202"
-              },
-              {
-                "rank": 3,
-                "service_id": 47,
-                "agent": "0xea4b3aa200b61676ecdb0eb96ee1982eb9145bc8",
-                "roi": 0.0156,
-                "profit_usd": 3.19,
-                "settled_usd": 205.12,
-                "bets": 147,
-                "brier": 0.1674,
-                "last_active": "2026-11-29",
-                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/47"
               },
               {
                 "rank": 4,
                 "service_id": 166,
                 "agent": "0xf6c23cde3a45d7fe07e4d28a7a94c258ebc0a154",
-                "roi": 0.0042,
-                "profit_usd": 0.44,
-                "settled_usd": 104.5,
-                "bets": 81,
-                "brier": 0.2169,
-                "last_active": "2026-11-26",
+                "roi": 0.0441,
+                "profit_usd": 4.66,
+                "settled_usd": 105.6,
+                "bets": 85,
+                "brier": 0.2198,
+                "last_active": "2026-12-02",
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/166"
               },
               {
                 "rank": 5,
-                "service_id": 174,
-                "agent": "0x46f3c47343853e81f507ac0bb03f1faa5c89897a",
-                "roi": 0.0003,
-                "profit_usd": 0.01,
-                "settled_usd": 45.06,
-                "bets": 33,
-                "brier": 0.2105,
-                "last_active": "2026-11-06",
-                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/174"
+                "service_id": 47,
+                "agent": "0xea4b3aa200b61676ecdb0eb96ee1982eb9145bc8",
+                "roi": 0.0049,
+                "profit_usd": 1.07,
+                "settled_usd": 217.23,
+                "bets": 143,
+                "brier": 0.1683,
+                "last_active": "2026-11-29",
+                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/47"
               },
               {
                 "rank": 6,
                 "service_id": 32,
                 "agent": "0x1c7d7dcf45d82050adb2ea79a8063538f41f1d42",
-                "roi": -0.0233,
-                "profit_usd": -3.91,
-                "settled_usd": 167.67,
-                "bets": 115,
-                "brier": 0.2028,
+                "roi": -0.0091,
+                "profit_usd": -1.48,
+                "settled_usd": 161.72,
+                "bets": 112,
+                "brier": 0.2073,
                 "last_active": "2026-11-23",
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/32"
               },
               {
                 "rank": 7,
-                "service_id": 106,
-                "agent": "0xae0893220d96e68bd4fe4428fa96ed2d1650f155",
-                "roi": -0.0326,
-                "profit_usd": -3.18,
-                "settled_usd": 97.26,
-                "bets": 77,
-                "brier": 0.1958,
-                "last_active": "2026-11-27",
-                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/106"
-              },
-              {
-                "rank": 8,
                 "service_id": 199,
                 "agent": "0xd52ef5565367e81f46001206fa0259ba8b43852c",
-                "roi": -0.0372,
-                "profit_usd": -5.57,
-                "settled_usd": 149.92,
+                "roi": -0.013,
+                "profit_usd": -1.99,
+                "settled_usd": 152.2,
                 "bets": 116,
-                "brier": 0.1883,
+                "brier": 0.1916,
                 "last_active": "2026-11-13",
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/199"
               },
               {
-                "rank": 9,
+                "rank": 8,
                 "service_id": 35,
                 "agent": "0x898268191554169f4bfc8ea2ecb5904ffc279a34",
-                "roi": -0.0611,
-                "profit_usd": -3.5,
-                "settled_usd": 57.26,
+                "roi": -0.0169,
+                "profit_usd": -1.0,
+                "settled_usd": 59.22,
                 "bets": 39,
-                "brier": 0.1763,
+                "brier": 0.1799,
                 "last_active": "2026-11-20",
                 "registry_url": "https://marketplace.olas.network/polygon/ai-agents/35"
               },
               {
+                "rank": 9,
+                "service_id": 55,
+                "agent": "0x027f1a0efbf588f5bee703ade1156b08ba153cb0",
+                "roi": -0.0647,
+                "profit_usd": -3.32,
+                "settled_usd": 51.3,
+                "bets": 32,
+                "brier": 0.1612,
+                "last_active": "2026-12-04",
+                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/55"
+              },
+              {
                 "rank": 10,
-                "service_id": 258,
-                "agent": "0xcf8f6968fd7df7a455608e40d1a62192211d33db",
-                "roi": -0.0612,
-                "profit_usd": -13.3,
-                "settled_usd": 217.32,
-                "bets": 247,
-                "brier": 0.1716,
-                "last_active": "2026-11-29",
-                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/258"
+                "service_id": 29,
+                "agent": "0x318bf3775a8de43ac803cfede45f62e256e3a7ec",
+                "roi": -0.0651,
+                "profit_usd": -3.05,
+                "settled_usd": 46.86,
+                "bets": 36,
+                "brier": 0.1725,
+                "last_active": "2026-12-02",
+                "registry_url": "https://marketplace.olas.network/polygon/ai-agents/29"
               }
             ]
           }
         },
         "all_time": {
           "omen_global": {
-            "totalTraderAgents": 3666,
+            "totalTraderAgents": 3668,
             "totalActiveTraderAgents": 2143,
             "totalBets": 2401962
           },
           "poly_global": {
-            "totalTraderAgents": 233,
-            "totalActiveTraderAgents": 196,
-            "totalBets": 24597,
-            "totalMarketsParticipated": 4610
+            "totalTraderAgents": 239,
+            "totalActiveTraderAgents": 201,
+            "totalBets": 24828,
+            "totalMarketsParticipated": 4694
           }
         },
         "data": "https://tradingagentstack.com/data/olas-predict-ratings.json"
@@ -22195,10 +22397,10 @@
     },
     "disclaimer": "Not investment advice. Past results do not predict future results.",
     "ai_apps_hyperliquid": {
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-07",
       "window": {
-        "from": "2026-10-31",
-        "to": "2026-11-29",
+        "from": "2026-11-07",
+        "to": "2026-12-06",
         "days": 30
       },
       "rules": {
@@ -22212,73 +22414,73 @@
           "app": "tread.fi",
           "url": "https://www.tread.fi",
           "autonomy": "AI agents (beta), market maker and delta-neutral bots, algo and manual orders",
-          "users": 276,
-          "fills": 593089,
-          "volume_usd": 276685877.93,
-          "realized_pnl_usd": 123198.32,
-          "share_users_profitable": 0.1506,
-          "median_user_realized_pnl_usd": -4.85,
-          "builder_fees_usd": 19640.54
-        },
-        {
-          "app": "Senpi",
-          "url": "https://senpi.ai",
-          "autonomy": "autonomous strategies and manual or copy trades",
-          "users": 632,
-          "fills": 22854,
-          "volume_usd": 4133919.86,
-          "realized_pnl_usd": 284.91,
-          "share_users_profitable": 0.4362,
-          "median_user_realized_pnl_usd": -0.13,
-          "builder_fees_usd": 121.29
+          "users": 284,
+          "fills": 709160,
+          "volume_usd": 137647215.95,
+          "realized_pnl_usd": 95950.2,
+          "share_users_profitable": 0.1774,
+          "median_user_realized_pnl_usd": -6.03,
+          "builder_fees_usd": 12701.66
         },
         {
           "app": "TrueNorth",
           "url": "https://truenorth.xyz",
           "autonomy": "unclear",
-          "users": 150,
-          "fills": 11903,
-          "volume_usd": 3902557.44,
-          "realized_pnl_usd": 4816.08,
-          "share_users_profitable": 0.5169,
-          "median_user_realized_pnl_usd": 0.08,
+          "users": 168,
+          "fills": 34309,
+          "volume_usd": 6164165.57,
+          "realized_pnl_usd": -1561.25,
+          "share_users_profitable": 0.4553,
+          "median_user_realized_pnl_usd": -0.4,
           "builder_fees_usd": 0.0
+        },
+        {
+          "app": "Senpi",
+          "url": "https://senpi.ai",
+          "autonomy": "autonomous strategies and manual or copy trades",
+          "users": 637,
+          "fills": 27203,
+          "volume_usd": 5755920.08,
+          "realized_pnl_usd": 5788.65,
+          "share_users_profitable": 0.4654,
+          "median_user_realized_pnl_usd": -0.03,
+          "builder_fees_usd": 84.16
         },
         {
           "app": "DXAP",
           "url": "https://www.dxap.ai",
           "autonomy": "autonomous agent, steered by chat",
-          "users": 202,
-          "fills": 21700,
-          "volume_usd": 2854347.93,
-          "realized_pnl_usd": 2228.18,
-          "share_users_profitable": 0.56,
-          "median_user_realized_pnl_usd": 0.81,
-          "builder_fees_usd": 713.58
+          "users": 191,
+          "fills": 14983,
+          "volume_usd": 5003168.61,
+          "realized_pnl_usd": 6269.45,
+          "share_users_profitable": 0.4677,
+          "median_user_realized_pnl_usd": -0.65,
+          "builder_fees_usd": 1250.78
         },
         {
           "app": "Wayfinder",
           "url": "https://github.com/WayfinderFoundation/wayfinder-paths-sdk",
           "autonomy": "agent trades on request; automated strategies",
-          "users": 19,
-          "fills": 578,
-          "volume_usd": 1322173.53,
-          "realized_pnl_usd": 656.98,
-          "share_users_profitable": 0.3889,
-          "median_user_realized_pnl_usd": -0.84,
-          "builder_fees_usd": 659.15
+          "users": 20,
+          "fills": 941,
+          "volume_usd": 1332319.54,
+          "realized_pnl_usd": 941.52,
+          "share_users_profitable": 0.4211,
+          "median_user_realized_pnl_usd": -1.89,
+          "builder_fees_usd": 664.94
         },
         {
           "app": "Katoshi",
           "url": "https://katoshi.ai",
           "autonomy": "bots from alerts, webhooks or AI agents, plus a manual terminal",
-          "users": 6,
-          "fills": 313,
-          "volume_usd": 206956.65,
-          "realized_pnl_usd": 205.45,
-          "share_users_profitable": 0.5,
-          "median_user_realized_pnl_usd": 13.17,
-          "builder_fees_usd": 36.98
+          "users": 5,
+          "fills": 496,
+          "volume_usd": 233474.85,
+          "realized_pnl_usd": -2756.12,
+          "share_users_profitable": 0.8,
+          "median_user_realized_pnl_usd": 18.97,
+          "builder_fees_usd": 28.96
         },
         {
           "app": "Minara AI",
@@ -22293,28 +22495,16 @@
           "builder_fees_usd": 2.2
         },
         {
-          "app": "Starchild",
-          "url": "https://github.com/Starchild-ai-agent/official-skills",
-          "autonomy": "copilot: orders from chat instructions",
-          "users": 2,
-          "fills": 27,
-          "volume_usd": 621.2,
-          "realized_pnl_usd": 24.46,
-          "share_users_profitable": 1.0,
-          "median_user_realized_pnl_usd": 12.23,
-          "builder_fees_usd": 0.12
-        },
-        {
           "app": "Midas",
           "url": "https://midasmarkets.xyz",
           "autonomy": "copilot: AI suggests, the user taps to trade",
-          "users": 6,
-          "fills": 10,
-          "volume_usd": 486.67,
+          "users": 5,
+          "fills": 8,
+          "volume_usd": 450.09,
           "realized_pnl_usd": -24.44,
           "share_users_profitable": 0.0,
           "median_user_realized_pnl_usd": -24.44,
-          "builder_fees_usd": 0.24
+          "builder_fees_usd": 0.23
         }
       ],
       "data": "https://tradingagentstack.com/data/ai-apps-hyperliquid.json"
@@ -22480,53 +22670,53 @@
       "prophet_arena_top": [
         {
           "agent": "Agent Kimi K3.1 Pro (OpenCode)",
-          "brier": 0.11082520166754,
-          "resolved_events": 284
-        },
-        {
-          "agent": "Agent GPT-6 Astra (OpenCode)",
-          "brier": 0.103891838576515,
-          "resolved_events": 610
-        },
-        {
-          "agent": "Agent Claude Opus 5.5 (OpenCode)",
-          "brier": 0.108567363954594,
-          "resolved_events": 610
-        },
-        {
-          "agent": "Agent Gemini 4 Argon (OpenCode)",
-          "brier": 0.108989666093111,
+          "brier": 0.103892035680352,
           "resolved_events": 328
         },
         {
-          "agent": "Agent Gemini 3.8 Flash (OpenCode)",
-          "brier": 0.115432787132887,
-          "resolved_events": 633
+          "agent": "Agent Claude Opus 5.5 (OpenCode)",
+          "brier": 0.105322075056741,
+          "resolved_events": 655
         },
         {
           "agent": "Agent Claude Fable 5.1 (OpenCode)",
-          "brier": 0.111562482052637,
-          "resolved_events": 647
-        },
-        {
-          "agent": "Agent GPT-6.1 Sol (OpenCode)",
-          "brier": 0.0998780836997841,
-          "resolved_events": 447
-        },
-        {
-          "agent": "Agent GPT-6.1 Terra (OpenCode)",
-          "brier": 0.105128684294698,
-          "resolved_events": 164
-        },
-        {
-          "agent": "Agent GLM-5.3 (OpenCode)",
-          "brier": 0.117731197256212,
-          "resolved_events": 713
+          "brier": 0.108122541757888,
+          "resolved_events": 692
         },
         {
           "agent": "Agent DeepSeek V4.1 Flash (OpenCode)",
-          "brier": 0.118502628353719,
-          "resolved_events": 707
+          "brier": 0.115876462372,
+          "resolved_events": 756
+        },
+        {
+          "agent": "Agent GLM-5.3 (OpenCode)",
+          "brier": 0.115396958346992,
+          "resolved_events": 762
+        },
+        {
+          "agent": "Agent Claude Sonnet 5.5 (OpenCode)",
+          "brier": 0.108300516036916,
+          "resolved_events": 328
+        },
+        {
+          "agent": "Kimi K3.1 Pro",
+          "brier": 0.114974150668212,
+          "resolved_events": 337
+        },
+        {
+          "agent": "Agent Inkling 2 Small (OpenCode)",
+          "brier": 0.109461136231036,
+          "resolved_events": 295
+        },
+        {
+          "agent": "Claude Opus 5.5",
+          "brier": 0.111954400221223,
+          "resolved_events": 880
+        },
+        {
+          "agent": "Agent Muse Wonder (OpenCode)",
+          "brier": 0.109615939999154,
+          "resolved_events": 376
         }
       ],
       "prophet_arena_source": "https://www.prophetarena.co/leaderboard/forecast",
@@ -22753,7 +22943,7 @@
     "usage": {
       "page": "https://tradingagentstack.com/trading-bot-stats/",
       "what": "Usage, not performance: fees users paid and DEX volume (DeFiLlama), and open-source repo health (GitHub, OpenSSF Scorecard).",
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-07",
       "defillama": {
         "Telegram Bot": [
           {
@@ -22765,9 +22955,9 @@
               "BSC",
               "Base"
             ],
-            "fees_30d": 2886272.0,
-            "revenue_30d": 1508482.0,
-            "dex_volume_30d": 215429235.0,
+            "fees_30d": 2682360.0,
+            "revenue_30d": 1409004.0,
+            "dex_volume_30d": 200366679.0,
             "tvl": null
           },
           {
@@ -22776,9 +22966,9 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 378840.0,
-            "revenue_30d": 300439.0,
-            "dex_volume_30d": 37466627.0,
+            "fees_30d": 338001.0,
+            "revenue_30d": 266344.0,
+            "dex_volume_30d": 33264931.0,
             "tvl": null
           },
           {
@@ -22792,8 +22982,8 @@
               "Base",
               "Tron"
             ],
-            "fees_30d": 255994.0,
-            "revenue_30d": 169108.0,
+            "fees_30d": 218718.0,
+            "revenue_30d": 149834.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -22808,9 +22998,9 @@
               "Hyperliquid L1",
               "Monad"
             ],
-            "fees_30d": 146562.0,
-            "revenue_30d": 101885.0,
-            "dex_volume_30d": 7613300.0,
+            "fees_30d": 139226.0,
+            "revenue_30d": 96651.0,
+            "dex_volume_30d": 6638056.0,
             "tvl": null
           },
           {
@@ -22819,9 +23009,9 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 36054.0,
-            "revenue_30d": 16349.0,
-            "dex_volume_30d": 7170972.0,
+            "fees_30d": 35847.0,
+            "revenue_30d": 16827.0,
+            "dex_volume_30d": 6655666.0,
             "tvl": null
           },
           {
@@ -22833,20 +23023,9 @@
               "BSC",
               "Robinhood Chain"
             ],
-            "fees_30d": 31604.0,
-            "revenue_30d": 21111.0,
-            "dex_volume_30d": 1017390.0,
-            "tvl": null
-          },
-          {
-            "name": "MEVX",
-            "url": "https://defillama.com/protocol/mevx",
-            "chains": [
-              "Solana"
-            ],
-            "fees_30d": 24654.0,
-            "revenue_30d": 24654.0,
-            "dex_volume_30d": null,
+            "fees_30d": 28841.0,
+            "revenue_30d": 20862.0,
+            "dex_volume_30d": 825603.0,
             "tvl": null
           },
           {
@@ -22855,31 +23034,9 @@
             "chains": [
               "TON"
             ],
-            "fees_30d": 15668.0,
+            "fees_30d": 18088.0,
             "revenue_30d": null,
-            "dex_volume_30d": 1568937.0,
-            "tvl": null
-          },
-          {
-            "name": "SolTradingBot",
-            "url": "https://defillama.com/protocol/soltradingbot",
-            "chains": [
-              "Solana"
-            ],
-            "fees_30d": 10774.0,
-            "revenue_30d": 9852.0,
-            "dex_volume_30d": 2361724.0,
-            "tvl": null
-          },
-          {
-            "name": "RayBot",
-            "url": "https://defillama.com/protocol/raybot",
-            "chains": [
-              "Solana"
-            ],
-            "fees_30d": 10603.79,
-            "revenue_30d": 10603.79,
-            "dex_volume_30d": null,
+            "dex_volume_30d": 1813594.0,
             "tvl": null
           },
           {
@@ -22893,9 +23050,42 @@
               "BSC",
               "Sonic"
             ],
-            "fees_30d": 9803.0,
-            "revenue_30d": 9803.0,
-            "dex_volume_30d": 2563055.0,
+            "fees_30d": 10100.0,
+            "revenue_30d": 10100.0,
+            "dex_volume_30d": 2035739.0,
+            "tvl": null
+          },
+          {
+            "name": "RayBot",
+            "url": "https://defillama.com/protocol/raybot",
+            "chains": [
+              "Solana"
+            ],
+            "fees_30d": 9987.3,
+            "revenue_30d": 9987.3,
+            "dex_volume_30d": null,
+            "tvl": null
+          },
+          {
+            "name": "SolTradingBot",
+            "url": "https://defillama.com/protocol/soltradingbot",
+            "chains": [
+              "Solana"
+            ],
+            "fees_30d": 9556.0,
+            "revenue_30d": 8774.0,
+            "dex_volume_30d": 1299177.0,
+            "tvl": null
+          },
+          {
+            "name": "MEVX",
+            "url": "https://defillama.com/protocol/mevx",
+            "chains": [
+              "Solana"
+            ],
+            "fees_30d": 9421.0,
+            "revenue_30d": 9421.0,
+            "dex_volume_30d": null,
             "tvl": null
           },
           {
@@ -22904,9 +23094,9 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 5175.0,
-            "revenue_30d": -40731.0,
-            "dex_volume_30d": 813752.0,
+            "fees_30d": 4661.0,
+            "revenue_30d": -33838.0,
+            "dex_volume_30d": 695407.0,
             "tvl": null
           },
           {
@@ -22915,10 +23105,21 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 415.06,
-            "revenue_30d": 327.88,
-            "dex_volume_30d": 17617.82,
+            "fees_30d": 417.55,
+            "revenue_30d": 334.38,
+            "dex_volume_30d": 17809.82,
             "tvl": null
+          },
+          {
+            "name": "PAAL AI",
+            "url": "https://defillama.com/protocol/paal-ai",
+            "chains": [
+              "Ethereum"
+            ],
+            "fees_30d": 264.0,
+            "revenue_30d": 264.0,
+            "dex_volume_30d": null,
+            "tvl": 0.0
           },
           {
             "name": "BullX",
@@ -22926,21 +23127,10 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 149.15,
-            "revenue_30d": 149.15,
-            "dex_volume_30d": 1737221.0,
+            "fees_30d": 42.41,
+            "revenue_30d": 42.41,
+            "dex_volume_30d": 845847.0,
             "tvl": null
-          },
-          {
-            "name": "TON Pump",
-            "url": "https://defillama.com/protocol/ton-pump",
-            "chains": [
-              "TON"
-            ],
-            "fees_30d": null,
-            "revenue_30d": null,
-            "dex_volume_30d": null,
-            "tvl": 1296.32
           }
         ],
         "Trading App": [
@@ -22950,14 +23140,14 @@
             "chains": [
               "Solana",
               "BSC",
+              "Ethereum",
               "Robinhood Chain",
               "Ink",
-              "Ethereum",
-              "Arc"
+              "Base"
             ],
-            "fees_30d": 13814106.0,
-            "revenue_30d": 6423607.0,
-            "dex_volume_30d": 951346327.0,
+            "fees_30d": 12379384.0,
+            "revenue_30d": 5754611.0,
+            "dex_volume_30d": 846478919.0,
             "tvl": null
           },
           {
@@ -22971,9 +23161,9 @@
               "Monad",
               "MegaETH"
             ],
-            "fees_30d": 5734090.0,
-            "revenue_30d": 4361665.0,
-            "dex_volume_30d": 521724989.0,
+            "fees_30d": 5799034.0,
+            "revenue_30d": 4547935.0,
+            "dex_volume_30d": 485787121.0,
             "tvl": null
           },
           {
@@ -22987,9 +23177,9 @@
               "Ethereum",
               "Robinhood Chain"
             ],
-            "fees_30d": 5459767.0,
-            "revenue_30d": 5380813.0,
-            "dex_volume_30d": 1032103534.0,
+            "fees_30d": 4967675.0,
+            "revenue_30d": 4886650.0,
+            "dex_volume_30d": 968046959.0,
             "tvl": null
           },
           {
@@ -22998,8 +23188,8 @@
             "chains": [
               "Arbitrum"
             ],
-            "fees_30d": 1674299.0,
-            "revenue_30d": -175795.0,
+            "fees_30d": 1883054.0,
+            "revenue_30d": -253134.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23009,8 +23199,8 @@
             "chains": [
               "Ethereum"
             ],
-            "fees_30d": 1223246.0,
-            "revenue_30d": 235719.0,
+            "fees_30d": 1357178.0,
+            "revenue_30d": 303565.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23025,9 +23215,9 @@
               "Solana",
               "X Layer"
             ],
-            "fees_30d": 955319.0,
-            "revenue_30d": 955319.0,
-            "dex_volume_30d": 151318154.0,
+            "fees_30d": 1007960.0,
+            "revenue_30d": 1007960.0,
+            "dex_volume_30d": 159816913.0,
             "tvl": null
           },
           {
@@ -23041,8 +23231,8 @@
               "Arbitrum",
               "Base"
             ],
-            "fees_30d": 151022.0,
-            "revenue_30d": 151022.0,
+            "fees_30d": 201887.0,
+            "revenue_30d": 201887.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23052,9 +23242,9 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 140437.0,
-            "revenue_30d": 140437.0,
-            "dex_volume_30d": 12822151.0,
+            "fees_30d": 127021.0,
+            "revenue_30d": 127021.0,
+            "dex_volume_30d": 11361051.0,
             "tvl": null
           },
           {
@@ -23063,7 +23253,7 @@
             "chains": [
               "Solana"
             ],
-            "fees_30d": 44951.0,
+            "fees_30d": 47736.0,
             "revenue_30d": null,
             "dex_volume_30d": null,
             "tvl": null
@@ -23079,21 +23269,20 @@
               "Monad",
               "Hyperliquid L1"
             ],
-            "fees_30d": 41260.0,
-            "revenue_30d": 41260.0,
-            "dex_volume_30d": 4245079.0,
+            "fees_30d": 39919.0,
+            "revenue_30d": 39919.0,
+            "dex_volume_30d": 3991619.0,
             "tvl": null
           },
           {
-            "name": "Onagi Spot",
-            "url": "https://defillama.com/protocol/onagi-spot",
+            "name": "Telemetry",
+            "url": "https://defillama.com/protocol/telemetry",
             "chains": [
-              "Robinhood Chain",
               "Solana"
             ],
-            "fees_30d": 16804.27,
-            "revenue_30d": 15287.89,
-            "dex_volume_30d": 322351.0,
+            "fees_30d": 15324.0,
+            "revenue_30d": 9208.0,
+            "dex_volume_30d": 1417929.0,
             "tvl": null
           },
           {
@@ -23104,44 +23293,49 @@
               "Robinhood Chain",
               "Solana"
             ],
-            "fees_30d": 15313.0,
-            "revenue_30d": 15313.0,
-            "dex_volume_30d": 1646674.0,
+            "fees_30d": 11808.0,
+            "revenue_30d": 11808.0,
+            "dex_volume_30d": 1294617.0,
             "tvl": null
           },
           {
-            "name": "Telemetry",
-            "url": "https://defillama.com/protocol/telemetry",
+            "name": "Onagi Spot",
+            "url": "https://defillama.com/protocol/onagi-spot",
             "chains": [
+              "Robinhood Chain",
               "Solana"
             ],
-            "fees_30d": 13432.0,
-            "revenue_30d": 8059.0,
-            "dex_volume_30d": 1204585.0,
+            "fees_30d": 10617.27,
+            "revenue_30d": 9661.86,
+            "dex_volume_30d": 265358.0,
             "tvl": null
           },
           {
-            "name": "moonshot.money",
-            "url": "https://defillama.com/protocol/moonshot.money",
+            "name": "Candles",
+            "url": "https://defillama.com/protocol/candles",
             "chains": [
+              "Robinhood Chain",
+              "Elysium",
+              "Ethereum",
+              "Base",
+              "BSC",
               "Solana"
             ],
-            "fees_30d": 5921.36,
-            "revenue_30d": 5921.36,
-            "dex_volume_30d": 341746.8,
-            "tvl": null
-          },
-          {
-            "name": "FomoMCP",
-            "url": "https://defillama.com/protocol/fomomcp",
-            "chains": [
-              "Solana",
-              "Robinhood Chain"
-            ],
-            "fees_30d": 5059.51,
-            "revenue_30d": 5059.51,
+            "fees_30d": 5097.0,
+            "revenue_30d": 4735.0,
             "dex_volume_30d": null,
             "tvl": null
+          },
+          {
+            "name": "Haystack App",
+            "url": "https://defillama.com/protocol/haystack-app",
+            "chains": [
+              "Algorand"
+            ],
+            "fees_30d": 3779.54,
+            "revenue_30d": 3766.54,
+            "dex_volume_30d": null,
+            "tvl": 0.0
           }
         ],
         "AI Agents": [
@@ -23152,9 +23346,9 @@
               "Base",
               "Arc"
             ],
-            "fees_30d": 1579272.0,
-            "revenue_30d": 1579272.0,
-            "dex_volume_30d": 15791685.0,
+            "fees_30d": 1157874.0,
+            "revenue_30d": 1157874.0,
+            "dex_volume_30d": 11577589.0,
             "tvl": null
           },
           {
@@ -23167,9 +23361,9 @@
               "Robinhood Chain",
               "Arc"
             ],
-            "fees_30d": 86531.0,
-            "revenue_30d": 26578.0,
-            "dex_volume_30d": 335105.0,
+            "fees_30d": 79741.0,
+            "revenue_30d": 24377.0,
+            "dex_volume_30d": 171051.0,
             "tvl": 0.0
           },
           {
@@ -23179,10 +23373,10 @@
               "BSC",
               "Base"
             ],
-            "fees_30d": 71057.2,
-            "revenue_30d": 71057.2,
+            "fees_30d": 58400.27,
+            "revenue_30d": 58400.27,
             "dex_volume_30d": null,
-            "tvl": 3842.29
+            "tvl": 3073.95
           },
           {
             "name": "Orbio",
@@ -23190,19 +23384,20 @@
             "chains": [
               "Robinhood Chain"
             ],
-            "fees_30d": 50134.0,
-            "revenue_30d": 50134.0,
+            "fees_30d": 41222.0,
+            "revenue_30d": 41222.0,
             "dex_volume_30d": null,
             "tvl": 0.0
           },
           {
-            "name": "aeon",
+            "name": "Aeon",
             "url": "https://defillama.com/protocol/aeon",
             "chains": [
+              "Off Chain",
               "Base"
             ],
-            "fees_30d": 24092.0,
-            "revenue_30d": 13728.65,
+            "fees_30d": 37609.0,
+            "revenue_30d": 28434.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23213,22 +23408,22 @@
               "Ethereum",
               "Arbitrum"
             ],
-            "fees_30d": 19926.0,
-            "revenue_30d": 19926.0,
+            "fees_30d": 17554.0,
+            "revenue_30d": 17554.0,
             "dex_volume_30d": null,
-            "tvl": 6419498.43
+            "tvl": 5452103.06
           },
           {
-            "name": "ZyFAI",
+            "name": "Zyfai",
             "url": "https://defillama.com/protocol/zyfai",
             "chains": [
               "Base",
               "Sonic"
             ],
-            "fees_30d": 2932.65,
-            "revenue_30d": 2932.65,
+            "fees_30d": 3627.83,
+            "revenue_30d": 3627.83,
             "dex_volume_30d": null,
-            "tvl": 7574188.04
+            "tvl": 6754394.61
           },
           {
             "name": "Yield AI",
@@ -23236,21 +23431,10 @@
             "chains": [
               "Aptos"
             ],
-            "fees_30d": 1411.71,
-            "revenue_30d": 70.54,
+            "fees_30d": 1396.03,
+            "revenue_30d": 69.7,
             "dex_volume_30d": null,
-            "tvl": 672384.1
-          },
-          {
-            "name": "Quotum",
-            "url": "https://defillama.com/protocol/quotum",
-            "chains": [
-              "Robinhood Chain"
-            ],
-            "fees_30d": 1118.47,
-            "revenue_30d": 676.46,
-            "dex_volume_30d": null,
-            "tvl": 0.0
+            "tvl": 340276.76
           },
           {
             "name": "MiroShark Token",
@@ -23258,10 +23442,21 @@
             "chains": [
               "Base"
             ],
-            "fees_30d": 987.45,
-            "revenue_30d": 561.97,
+            "fees_30d": 992.87,
+            "revenue_30d": 564.94,
             "dex_volume_30d": null,
             "tvl": null
+          },
+          {
+            "name": "Quotum",
+            "url": "https://defillama.com/protocol/quotum",
+            "chains": [
+              "Robinhood Chain"
+            ],
+            "fees_30d": 990.86,
+            "revenue_30d": -320.27,
+            "dex_volume_30d": null,
+            "tvl": 0.0
           },
           {
             "name": "Vader AI",
@@ -23269,8 +23464,8 @@
             "chains": [
               "Base"
             ],
-            "fees_30d": 588.45,
-            "revenue_30d": 588.45,
+            "fees_30d": 444.83,
+            "revenue_30d": 444.83,
             "dex_volume_30d": null,
             "tvl": 0.0
           },
@@ -23280,8 +23475,8 @@
             "chains": [
               "Base"
             ],
-            "fees_30d": 422.62,
-            "revenue_30d": 422.62,
+            "fees_30d": 350.82,
+            "revenue_30d": 350.82,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23291,8 +23486,8 @@
             "chains": [
               "Base"
             ],
-            "fees_30d": 82.0,
-            "revenue_30d": 82.0,
+            "fees_30d": 83.0,
+            "revenue_30d": 83.0,
             "dex_volume_30d": null,
             "tvl": null
           },
@@ -23314,10 +23509,10 @@
               "Base",
               "OP Mainnet"
             ],
-            "fees_30d": 4.25,
+            "fees_30d": 3.5,
             "revenue_30d": 2.19,
             "dex_volume_30d": null,
-            "tvl": 140218.33
+            "tvl": 126248.5
           }
         ]
       },
@@ -23326,9 +23521,9 @@
         {
           "tool": "TradingAgents",
           "repo": "https://github.com/TauricResearch/TradingAgents",
-          "stars": 124150,
-          "days_since_push": 5,
-          "latest_release": "2026-11-25",
+          "stars": 125647,
+          "days_since_push": 3,
+          "latest_release": "2026-12-04",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23337,8 +23532,8 @@
         {
           "tool": "OpenBB",
           "repo": "https://github.com/openbq-org/OpenBB",
-          "stars": 75891,
-          "days_since_push": 1,
+          "stars": 76120,
+          "days_since_push": 8,
           "latest_release": "2026-09-30",
           "advisories": 0,
           "advisories_high": 0,
@@ -23348,9 +23543,9 @@
         {
           "tool": "Freqtrade",
           "repo": "https://github.com/freqtrade/freqtrade",
-          "stars": 57402,
+          "stars": 57629,
           "days_since_push": 0,
-          "latest_release": "2026-10-30",
+          "latest_release": "2026-11-30",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": 7.4,
@@ -23359,8 +23554,8 @@
         {
           "tool": "LlamaIndex",
           "repo": "https://github.com/run-llama/llama_index",
-          "stars": 53077,
-          "days_since_push": 4,
+          "stars": 53175,
+          "days_since_push": 1,
           "latest_release": "2026-11-13",
           "advisories": 0,
           "advisories_high": 0,
@@ -23370,9 +23565,9 @@
         {
           "tool": "LangGraph",
           "repo": "https://github.com/langchain-ai/langgraph",
-          "stars": 45592,
-          "days_since_push": 1,
-          "latest_release": "2026-11-25",
+          "stars": 45928,
+          "days_since_push": 0,
+          "latest_release": "2026-12-01",
           "advisories": 13,
           "advisories_high": 5,
           "scorecard": null,
@@ -23381,20 +23576,20 @@
         {
           "tool": "CCXT MCP Server",
           "repo": "https://github.com/ccxt/ccxt",
-          "stars": 45035,
-          "days_since_push": 3,
-          "latest_release": "2026-11-23",
+          "stars": 45108,
+          "days_since_push": 2,
+          "latest_release": "2026-12-04",
           "advisories": 0,
           "advisories_high": 0,
-          "scorecard": 4.9,
+          "scorecard": 5,
           "archived": false
         },
         {
           "tool": "Vibe-Trading",
           "repo": "https://github.com/HKUDS/Vibe-Trading",
-          "stars": 39330,
+          "stars": 39765,
           "days_since_push": 1,
-          "latest_release": "2026-11-05",
+          "latest_release": "2026-12-02",
           "advisories": 3,
           "advisories_high": 3,
           "scorecard": null,
@@ -23403,7 +23598,7 @@
         {
           "tool": "NautilusTrader",
           "repo": "https://github.com/nautechsystems/nautilus_trader",
-          "stars": 31924,
+          "stars": 32097,
           "days_since_push": 0,
           "latest_release": "2026-08-02",
           "advisories": 0,
@@ -23414,9 +23609,9 @@
         {
           "tool": "Mastra",
           "repo": "https://github.com/mastra-ai/mastra",
-          "stars": 29905,
+          "stars": 30053,
           "days_since_push": 0,
-          "latest_release": "2026-11-25",
+          "latest_release": "2026-12-03",
           "advisories": 2,
           "advisories_high": 1,
           "scorecard": null,
@@ -23425,30 +23620,30 @@
         {
           "tool": "yfinance",
           "repo": "https://github.com/ranaroussi/yfinance",
-          "stars": 26048,
-          "days_since_push": 2,
+          "stars": 26106,
+          "days_since_push": 4,
           "latest_release": "2026-11-03",
           "advisories": 0,
           "advisories_high": 0,
-          "scorecard": 5.6,
+          "scorecard": 5.5,
           "archived": false
         },
         {
           "tool": "QuantConnect / LEAN",
           "repo": "https://github.com/QuantConnect/Lean",
-          "stars": 22788,
-          "days_since_push": 3,
+          "stars": 22921,
+          "days_since_push": 0,
           "latest_release": "2017-08-08",
           "advisories": 0,
           "advisories_high": 0,
-          "scorecard": 4.8,
+          "scorecard": 4.2,
           "archived": false
         },
         {
           "tool": "Hummingbot",
           "repo": "https://github.com/hummingbot/hummingbot",
-          "stars": 21439,
-          "days_since_push": 1,
+          "stars": 21534,
+          "days_since_push": 3,
           "latest_release": "2026-11-18",
           "advisories": 0,
           "advisories_high": 0,
@@ -23458,40 +23653,40 @@
         {
           "tool": "Backtesting.py",
           "repo": "https://github.com/kernc/backtesting.py",
-          "stars": 9321,
-          "days_since_push": 117,
+          "stars": 9366,
+          "days_since_push": 124,
           "latest_release": null,
-          "advisories": 0,
-          "advisories_high": 0,
-          "scorecard": 3.5,
-          "archived": false
-        },
-        {
-          "tool": "Jesse",
-          "repo": "https://github.com/jesse-ai/jesse",
-          "stars": 8849,
-          "days_since_push": 2,
-          "latest_release": null,
-          "advisories": 0,
-          "advisories_high": 0,
-          "scorecard": 3.9,
-          "archived": false
-        },
-        {
-          "tool": "OctoBot",
-          "repo": "https://github.com/Drakkar-Software/OctoBot",
-          "stars": 6996,
-          "days_since_push": 2,
-          "latest_release": "2026-10-08",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
           "archived": false
         },
         {
+          "tool": "Jesse",
+          "repo": "https://github.com/jesse-ai/jesse",
+          "stars": 8883,
+          "days_since_push": 4,
+          "latest_release": null,
+          "advisories": 0,
+          "advisories_high": 0,
+          "scorecard": 3.8,
+          "archived": false
+        },
+        {
+          "tool": "OctoBot",
+          "repo": "https://github.com/Drakkar-Software/OctoBot",
+          "stars": 7026,
+          "days_since_push": 4,
+          "latest_release": "2026-10-08",
+          "advisories": 0,
+          "advisories_high": 0,
+          "scorecard": 7.4,
+          "archived": false
+        },
+        {
           "tool": "x402",
           "repo": "https://github.com/x402-foundation/x402",
-          "stars": 6843,
+          "stars": 6856,
           "days_since_push": 1,
           "latest_release": null,
           "advisories": 3,
@@ -23502,8 +23697,8 @@
         {
           "tool": "Superalgos",
           "repo": "https://github.com/Superalgos/Superalgos",
-          "stars": 5829,
-          "days_since_push": 16,
+          "stars": 5837,
+          "days_since_push": 1,
           "latest_release": "2024-11-02",
           "advisories": 0,
           "advisories_high": 0,
@@ -23513,8 +23708,8 @@
         {
           "tool": "Agent Payments Protocol (AP2)",
           "repo": "https://github.com/google-agentic-commerce/AP2",
-          "stars": 3288,
-          "days_since_push": 166,
+          "stars": 3297,
+          "days_since_push": 173,
           "latest_release": "2026-04-28",
           "advisories": 0,
           "advisories_high": 0,
@@ -23524,9 +23719,9 @@
         {
           "tool": "LumiBot",
           "repo": "https://github.com/Lumiwealth/lumibot",
-          "stars": 2262,
+          "stars": 2282,
           "days_since_push": 0,
-          "latest_release": "2026-11-28",
+          "latest_release": "2026-12-06",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": 5.2,
@@ -23535,8 +23730,8 @@
         {
           "tool": "Safe Smart Account",
           "repo": "https://github.com/safe-global/safe-smart-account",
-          "stars": 2194,
-          "days_since_push": 31,
+          "stars": 2196,
+          "days_since_push": 38,
           "latest_release": "2025-07-03",
           "advisories": 0,
           "advisories_high": 0,
@@ -23546,8 +23741,8 @@
         {
           "tool": "Binance Agentic Wallet",
           "repo": "https://github.com/binance/binance-skills-hub",
-          "stars": 1234,
-          "days_since_push": 18,
+          "stars": 1242,
+          "days_since_push": 3,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23557,8 +23752,8 @@
         {
           "tool": "Alpaca MCP Server",
           "repo": "https://github.com/alpacahq/alpaca-mcp-server",
-          "stars": 1131,
-          "days_since_push": 6,
+          "stars": 1163,
+          "days_since_push": 13,
           "latest_release": "2026-11-04",
           "advisories": 0,
           "advisories_high": 0,
@@ -23568,9 +23763,9 @@
         {
           "tool": "Link agent wallet",
           "repo": "https://github.com/stripe/link-cli",
-          "stars": 921,
-          "days_since_push": 5,
-          "latest_release": "2026-11-18",
+          "stars": 934,
+          "days_since_push": 3,
+          "latest_release": "2026-12-03",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23579,8 +23774,8 @@
         {
           "tool": "Kraken",
           "repo": "https://github.com/krakenfx/kraken-cli",
-          "stars": 821,
-          "days_since_push": 32,
+          "stars": 863,
+          "days_since_push": 39,
           "latest_release": "2026-10-29",
           "advisories": 0,
           "advisories_high": 0,
@@ -23590,8 +23785,8 @@
         {
           "tool": "OKX",
           "repo": "https://github.com/okx/agent-trade-kit",
-          "stars": 524,
-          "days_since_push": 5,
+          "stars": 529,
+          "days_since_push": 12,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23602,7 +23797,7 @@
           "tool": "Massive (formerly Polygon) MCP",
           "repo": "https://github.com/massive-com/mcp_massive",
           "stars": 405,
-          "days_since_push": 10,
+          "days_since_push": 17,
           "latest_release": "2026-05-05",
           "advisories": 0,
           "advisories_high": 0,
@@ -23613,8 +23808,8 @@
           "tool": "dYdX",
           "repo": "https://github.com/dydxprotocol/v4-chain",
           "stars": 358,
-          "days_since_push": 5,
-          "latest_release": "2026-11-24",
+          "days_since_push": 2,
+          "latest_release": "2026-12-01",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23623,8 +23818,8 @@
         {
           "tool": "Bitget Wallet Skill",
           "repo": "https://github.com/bitget-wallet-ai-lab/bitget-wallet-skill",
-          "stars": 263,
-          "days_since_push": 31,
+          "stars": 265,
+          "days_since_push": 38,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23635,8 +23830,8 @@
           "tool": "ZeroDev",
           "repo": "https://github.com/zerodevapp/kernel",
           "stars": 261,
-          "days_since_push": 56,
-          "latest_release": "2026-10-05",
+          "days_since_push": 2,
+          "latest_release": "2025-04-03",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23645,8 +23840,8 @@
         {
           "tool": "Alpha Vantage MCP",
           "repo": "https://github.com/alphavantage/alpha_vantage_mcp",
-          "stars": 229,
-          "days_since_push": 58,
+          "stars": 231,
+          "days_since_push": 5,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23654,10 +23849,21 @@
           "archived": false
         },
         {
+          "tool": "Microsoft Agent Framework",
+          "repo": "https://github.com/microsoft/agent-framework",
+          "stars": 190,
+          "days_since_push": 1,
+          "latest_release": "2026-11-13",
+          "advisories": 8,
+          "advisories_high": 1,
+          "scorecard": null,
+          "archived": false
+        },
+        {
           "tool": "Coinbase Agentic Wallet",
           "repo": "https://github.com/coinbase/agentic-wallet-skills",
-          "stars": 129,
-          "days_since_push": 10,
+          "stars": 127,
+          "days_since_push": 17,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23668,7 +23874,7 @@
           "tool": "DexPaprika MCP",
           "repo": "https://github.com/coinpaprika/dexpaprika-mcp",
           "stars": 120,
-          "days_since_push": 7,
+          "days_since_push": 4,
           "latest_release": "2026-11-23",
           "advisories": 0,
           "advisories_high": 0,
@@ -23679,7 +23885,7 @@
           "tool": "GMX",
           "repo": "https://github.com/gmx-io/gmx-synthetics",
           "stars": 96,
-          "days_since_push": 35,
+          "days_since_push": 42,
           "latest_release": "2025-09-09",
           "advisories": 0,
           "advisories_high": 0,
@@ -23689,8 +23895,8 @@
         {
           "tool": "Lightning Agent Tools",
           "repo": "https://github.com/lightninglabs/lightning-agent-tools",
-          "stars": 61,
-          "days_since_push": 185,
+          "stars": 60,
+          "days_since_push": 192,
           "latest_release": "2026-02-11",
           "advisories": 0,
           "advisories_high": 0,
@@ -23701,7 +23907,7 @@
           "tool": "Virtuals ACP (acp-cli)",
           "repo": "https://github.com/Virtual-Protocol/acp-cli",
           "stars": 48,
-          "days_since_push": 46,
+          "days_since_push": 53,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23712,8 +23918,8 @@
           "tool": "Databento MCP servers (dbn-go)",
           "repo": "https://github.com/NimbleMarkets/dbn-go",
           "stars": 43,
-          "days_since_push": 15,
-          "latest_release": "2026-11-07",
+          "days_since_push": 7,
+          "latest_release": "2026-11-30",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23722,7 +23928,7 @@
         {
           "tool": "tastytrade MCP Server",
           "repo": "https://github.com/tastytrade/tastytrade-mcp",
-          "stars": 42,
+          "stars": 43,
           "days_since_push": 7,
           "latest_release": null,
           "advisories": 0,
@@ -23733,9 +23939,9 @@
         {
           "tool": "Longbridge MCP",
           "repo": "https://github.com/longbridge/longbridge-mcp",
-          "stars": 17,
-          "days_since_push": 2,
-          "latest_release": "2026-11-27",
+          "stars": 18,
+          "days_since_push": 0,
+          "latest_release": "2026-12-05",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23745,8 +23951,8 @@
           "tool": "Olas Pearl",
           "repo": "https://github.com/valory-xyz/olas-operate-app",
           "stars": 17,
-          "days_since_push": 1,
-          "latest_release": "2026-11-27",
+          "days_since_push": 2,
+          "latest_release": "2026-12-03",
           "advisories": 0,
           "advisories_high": 0,
           "scorecard": null,
@@ -23767,7 +23973,7 @@
           "tool": "Agent Market Arena (AMA)",
           "repo": "https://github.com/The-FinAI/Agent_Market_Arena",
           "stars": 9,
-          "days_since_push": 53,
+          "days_since_push": 60,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23778,7 +23984,7 @@
           "tool": "Mangrove",
           "repo": "https://github.com/MangroveTechnologies/mangrove-agent",
           "stars": 9,
-          "days_since_push": 0,
+          "days_since_push": 2,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23789,7 +23995,7 @@
           "tool": "Gemini",
           "repo": "https://github.com/gemini/developer-platform",
           "stars": 8,
-          "days_since_push": 18,
+          "days_since_push": 5,
           "latest_release": null,
           "advisories": 0,
           "advisories_high": 0,
@@ -23800,7 +24006,7 @@
           "tool": "Pulse Verity",
           "repo": "https://github.com/PulseBet/pulse-verity",
           "stars": 4,
-          "days_since_push": 7,
+          "days_since_push": 14,
           "latest_release": "2026-11-23",
           "advisories": 0,
           "advisories_high": 0,
@@ -23811,7 +24017,7 @@
           "tool": "SiftingIO MCP",
           "repo": "https://github.com/SiftingIO/siftingio-mcp",
           "stars": 1,
-          "days_since_push": 142,
+          "days_since_push": 149,
           "latest_release": "2026-07-01",
           "advisories": 0,
           "advisories_high": 0,
@@ -23821,20 +24027,35 @@
       ]
     },
     "lighter_pools": {
-      "as_of": "2026-11-30",
+      "as_of": "2026-12-07",
       "ranked": [
+        {
+          "name": "BTC vs ALTS and NEWS/DIPS",
+          "url": "https://app.lighter.xyz/public-pools/281474976656586",
+          "index": 281474976656586,
+          "return": 0.3151,
+          "btc_return": -0.4864,
+          "max_drawdown": -0.0316,
+          "sortino": 7.96,
+          "return_30d": 0.0,
+          "tvl_usd": 408720,
+          "window_from": "2025-12-07",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.2,
+          "venue": "lighter"
+        },
         {
           "name": "Steady Wealth Builder",
           "url": "https://app.lighter.xyz/public-pools/281474976552443",
           "index": 281474976552443,
-          "return": 0.2806,
-          "btc_return": -0.1345,
+          "return": 0.3243,
+          "btc_return": -0.3306,
           "max_drawdown": -0.1239,
-          "sortino": 3.25,
-          "return_30d": 0.0457,
-          "tvl_usd": 80762,
+          "sortino": 3.54,
+          "return_30d": 0.0635,
+          "tvl_usd": 69440,
           "window_from": "2026-08-19",
-          "window_to": "2026-11-29",
+          "window_to": "2026-12-06",
           "operator_fee": 0.2,
           "venue": "lighter"
         },
@@ -23842,40 +24063,271 @@
           "name": "Edge & Hedge (L/S Factors)",
           "url": "https://app.lighter.xyz/public-pools/281474976688087",
           "index": 281474976688087,
-          "return": 0.2946,
-          "btc_return": -0.3357,
+          "return": 0.1591,
+          "btc_return": -0.4864,
           "max_drawdown": -0.2632,
-          "sortino": 1.32,
-          "return_30d": 0.0293,
-          "tvl_usd": 601487,
-          "window_from": "2025-11-30",
-          "window_to": "2026-11-29",
+          "sortino": 0.87,
+          "return_30d": 0.0485,
+          "tvl_usd": 536912,
+          "window_from": "2025-12-07",
+          "window_to": "2026-12-06",
           "operator_fee": 0.2,
+          "venue": "lighter"
+        },
+        {
+          "name": "Christ is King",
+          "url": "https://app.lighter.xyz/public-pools/281474976498676",
+          "index": 281474976498676,
+          "return": -0.0603,
+          "btc_return": -0.4172,
+          "max_drawdown": -0.2451,
+          "sortino": -0.51,
+          "return_30d": -0.2232,
+          "tvl_usd": 116860,
+          "window_from": "2026-09-04",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.1,
           "venue": "lighter"
         }
       ],
-      "high_drawdown": [],
+      "high_drawdown": [
+        {
+          "name": "NYP- Not YOUR pool",
+          "url": "https://app.lighter.xyz/public-pools/281474976624925",
+          "index": 281474976624925,
+          "return": -0.8943,
+          "btc_return": -0.5134,
+          "max_drawdown": -0.9534,
+          "sortino": -0.88,
+          "return_30d": -0.8906,
+          "tvl_usd": 263402,
+          "window_from": "2026-01-13",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.1,
+          "venue": "lighter"
+        },
+        {
+          "name": "[ Systemic Strategies ] Peter Schiff's vault",
+          "url": "https://app.lighter.xyz/public-pools/281474976622846",
+          "index": 281474976622846,
+          "return": -0.5437,
+          "btc_return": -0.3184,
+          "max_drawdown": -0.8085,
+          "sortino": -0.72,
+          "return_30d": 0.7486,
+          "tvl_usd": 729780,
+          "window_from": "2026-03-06",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.1,
+          "venue": "lighter"
+        },
+        {
+          "name": "FLEXIBLE POOL",
+          "url": "https://app.lighter.xyz/public-pools/281474976651007",
+          "index": 281474976651007,
+          "return": 0.0611,
+          "btc_return": -0.4864,
+          "max_drawdown": -0.6891,
+          "sortino": 0.98,
+          "return_30d": -0.1537,
+          "tvl_usd": 54885,
+          "window_from": "2025-12-07",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.1,
+          "venue": "lighter"
+        },
+        {
+          "name": "NK pool",
+          "url": "https://app.lighter.xyz/public-pools/281474976684763",
+          "index": 281474976684763,
+          "return": 0.3248,
+          "btc_return": -0.4864,
+          "max_drawdown": -0.4252,
+          "sortino": 1.39,
+          "return_30d": -0.2536,
+          "tvl_usd": 27334,
+          "window_from": "2025-12-07",
+          "window_to": "2026-12-06",
+          "operator_fee": 0.25,
+          "venue": "lighter"
+        }
+      ],
       "computed_from": "https://mainnet.zklighter.elliot.ai",
       "page": "https://tradingagentstack.com/lighter-public-pools/",
       "data": "https://tradingagentstack.com/data/lighter-public-pools.json",
       "rules": "Lighter public pools with $10k+: return and drawdown from Lighter's daily share prices; worse than 30% from a peak is shown, never ranked"
     },
     "dhedge_vaults": {
-      "as_of": "2026-11-30",
-      "ranked": [],
+      "as_of": "2026-12-07",
+      "ranked": [
+        {
+          "name": "The RSPS Strategy + Gold",
+          "url": "https://dhedge.org/vault/0xce508465b243216fcf372d3146fd62e8f7a7b8e2",
+          "address": "0xce508465b243216fcf372d3146fd62e8f7a7b8e2",
+          "chain": "HYPEREVM",
+          "manager": "Hyperbolic",
+          "return": 0.015945,
+          "max_drawdown": -0.017602,
+          "tvl_usd": 1706684.99,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Xeron",
+          "url": "https://dhedge.org/vault/0x82ad6ed56b110de24518ce0ac0e6196dd23558ab",
+          "address": "0x82ad6ed56b110de24518ce0ac0e6196dd23558ab",
+          "chain": "POLYGON",
+          "manager": "Julien0912",
+          "return": -0.226367,
+          "max_drawdown": -0.275974,
+          "tvl_usd": 178011.91,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Pelican Balanced Growth Fund",
+          "url": "https://dhedge.org/vault/0x9aabc871aec4975fc16567b7a454da92b15fd492",
+          "address": "0x9aabc871aec4975fc16567b7a454da92b15fd492",
+          "chain": "ARBITRUM",
+          "manager": "Pelican Prosperity Partners",
+          "return": -0.061342,
+          "max_drawdown": -0.065308,
+          "tvl_usd": 119756.6,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "MBF System",
+          "url": "https://dhedge.org/vault/0x04139cd6aeb58f579713c1d6585ca93265800d1a",
+          "address": "0x04139cd6aeb58f579713c1d6585ca93265800d1a",
+          "chain": "ARBITRUM",
+          "manager": "Marigona B.",
+          "return": -0.037188,
+          "max_drawdown": -0.047874,
+          "tvl_usd": 64578.48,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Nomiks Stable",
+          "url": "https://dhedge.org/vault/0xd2834a8464a7c08f295128bef4d19d6d7144ef13",
+          "address": "0xd2834a8464a7c08f295128bef4d19d6d7144ef13",
+          "chain": "POLYGON",
+          "manager": "Nomiks",
+          "return": -0.001008,
+          "max_drawdown": -0.003033,
+          "tvl_usd": 51683.18,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        }
+      ],
       "high_drawdown": [
+        {
+          "name": "Alpha ∞/21",
+          "url": "https://dhedge.org/vault/0x3764f07752384450576c6d8b027d06ffa29e5ae9",
+          "address": "0x3764f07752384450576c6d8b027d06ffa29e5ae9",
+          "chain": "BASE",
+          "manager": "babayaga",
+          "return": -0.386358,
+          "max_drawdown": -0.433864,
+          "tvl_usd": 2246247.4,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "4Year-Cycle Maximizer",
+          "url": "https://dhedge.org/vault/0x93f4a36a0103ea7e2775fbb7875eeb79c91dc60c",
+          "address": "0x93f4a36a0103ea7e2775fbb7875eeb79c91dc60c",
+          "chain": "OPTIMISM",
+          "manager": "Prosocial Tribe",
+          "return": -0.3703,
+          "max_drawdown": -0.420134,
+          "tvl_usd": 502416.82,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Sigma",
+          "url": "https://dhedge.org/vault/0x117cd779caa9c6d6622858cb39b9b51fa436a64c",
+          "address": "0x117cd779caa9c6d6622858cb39b9b51fa436a64c",
+          "chain": "BASE",
+          "manager": "Yomagi",
+          "return": -0.475276,
+          "max_drawdown": -0.533298,
+          "tvl_usd": 420581.89,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "TM-BOT",
+          "url": "https://dhedge.org/vault/0x34cbbf3ff6cf9d1b908832a669a721e73c0846b9",
+          "address": "0x34cbbf3ff6cf9d1b908832a669a721e73c0846b9",
+          "chain": "ARBITRUM",
+          "manager": "ALGORIA CAPITAL",
+          "return": -0.267748,
+          "max_drawdown": -0.319024,
+          "tvl_usd": 366421.53,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
         {
           "name": "Formadores Wealth Growth",
           "url": "https://dhedge.org/vault/0x6aabe7861ffbcfbe8c6d925971de2c69a381136d",
           "address": "0x6aabe7861ffbcfbe8c6d925971de2c69a381136d",
           "chain": "POLYGON",
           "manager": "kako",
-          "return": -0.438587,
-          "max_drawdown": -0.450903,
-          "tvl_usd": 782016.95,
+          "return": -0.70302,
+          "max_drawdown": -0.726575,
+          "tvl_usd": 360055.98,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Bitcoin Covered Call",
+          "url": "https://dhedge.org/vault/0x2fbadd08ade2e8a24cf1fe3a58fe918336b39a72",
+          "address": "0x2fbadd08ade2e8a24cf1fe3a58fe918336b39a72",
+          "chain": "ARBITRUM",
+          "manager": "Toros",
+          "return": -0.379596,
+          "max_drawdown": -0.431976,
+          "tvl_usd": 317471.41,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Ever Growing Fund",
+          "url": "https://dhedge.org/vault/0xc34f0ec9d7f9e399d3d4902f65b3fb4de19a9566",
+          "address": "0xc34f0ec9d7f9e399d3d4902f65b3fb4de19a9566",
+          "chain": "ARBITRUM",
+          "manager": "EGee Cap",
+          "return": -0.313444,
+          "max_drawdown": -0.37737,
+          "tvl_usd": 279089.51,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -23884,26 +24336,26 @@
           "address": "0xad38255febd566809ae387d5be66ecd287947cb9",
           "chain": "ARBITRUM",
           "manager": "Toros",
-          "return": -0.550063,
-          "max_drawdown": -0.570372,
-          "tvl_usd": 239146.75,
+          "return": -0.820823,
+          "max_drawdown": -0.86078,
+          "tvl_usd": 222349.56,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
-          "name": "Bitcoin Bull 2X",
-          "url": "https://dhedge.org/vault/0xe3254397f5d9c0b69917ebb49b49e103367b406f",
-          "address": "0xe3254397f5d9c0b69917ebb49b49e103367b406f",
+          "name": "Ethereum Yield",
+          "url": "https://dhedge.org/vault/0x43da9b0ab53242c55a9ff9c722ffc2a373d639c7",
+          "address": "0x43da9b0ab53242c55a9ff9c722ffc2a373d639c7",
           "chain": "ARBITRUM",
-          "manager": "Toros",
-          "return": -0.388311,
-          "max_drawdown": -0.403071,
-          "tvl_usd": 121495.12,
+          "manager": "Torŏs",
+          "return": -0.355899,
+          "max_drawdown": -0.405946,
+          "tvl_usd": 185202.96,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -23912,12 +24364,54 @@
           "address": "0xd49d22f2a2f05b2088fd42503409e430a8a7d827",
           "chain": "ARBITRUM",
           "manager": "Torŏs",
-          "return": -0.653071,
-          "max_drawdown": -0.665045,
-          "tvl_usd": 96512.97,
+          "return": -0.897585,
+          "max_drawdown": -0.92568,
+          "tvl_usd": 120068.21,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Ethereum Bull 4X",
+          "url": "https://dhedge.org/vault/0xbf4ab4224b2ac26667cd4b8a0e5134d55cb0b293",
+          "address": "0xbf4ab4224b2ac26667cd4b8a0e5134d55cb0b293",
+          "chain": "ARBITRUM",
+          "manager": "Torŏs",
+          "return": -0.885961,
+          "max_drawdown": -0.91726,
+          "tvl_usd": 102959.54,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "4 Year Cycle Maximizer BTC",
+          "url": "https://dhedge.org/vault/0x4be289a411e45bdcece1b3edbabdfbbe9e4eaab9",
+          "address": "0x4be289a411e45bdcece1b3edbabdfbbe9e4eaab9",
+          "chain": "BASE",
+          "manager": "Prosocial Tribe",
+          "return": -0.385534,
+          "max_drawdown": -0.433448,
+          "tvl_usd": 97459.83,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
+          "venue": "dhedge"
+        },
+        {
+          "name": "Bitcoin Bull 2X",
+          "url": "https://dhedge.org/vault/0xe3254397f5d9c0b69917ebb49b49e103367b406f",
+          "address": "0xe3254397f5d9c0b69917ebb49b49e103367b406f",
+          "chain": "ARBITRUM",
+          "manager": "Toros",
+          "return": -0.636032,
+          "max_drawdown": -0.688058,
+          "tvl_usd": 88625.74,
+          "window_from": "2026-11-07",
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -23926,26 +24420,12 @@
           "address": "0x09e618bc8bd8f38b5d42959d0f3ad51f92ef0aa1",
           "chain": "HYPEREVM",
           "manager": "Professor",
-          "return": -0.5653,
+          "return": -0.565346,
           "max_drawdown": -0.570743,
-          "tvl_usd": 58964.25,
+          "tvl_usd": 58886.11,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Solana Bull 3X",
-          "url": "https://dhedge.org/vault/0xcfec7a15726d4b5d183783c9033b921ba3a5090a",
-          "address": "0xcfec7a15726d4b5d183783c9033b921ba3a5090a",
-          "chain": "ARBITRUM",
-          "manager": "Toros",
-          "return": -0.431967,
-          "max_drawdown": -0.461416,
-          "tvl_usd": 51362.44,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         }
       ],
@@ -23956,68 +24436,12 @@
           "address": "0xfec2adfa296fe189f53089fd5ccd8c28dd559cf2",
           "chain": "MAINNET",
           "manager": "mStable",
-          "return": 0.003971,
+          "return": 0.005434,
           "max_drawdown": -0.000336,
-          "tvl_usd": 5140917.55,
+          "tvl_usd": 5148409.43,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Alpha ∞/21",
-          "url": "https://dhedge.org/vault/0x3764f07752384450576c6d8b027d06ffa29e5ae9",
-          "address": "0x3764f07752384450576c6d8b027d06ffa29e5ae9",
-          "chain": "BASE",
-          "manager": "babayaga",
-          "return": -0.211144,
-          "max_drawdown": -0.222512,
-          "tvl_usd": 3746680.98,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "The RSPS Strategy + Gold",
-          "url": "https://dhedge.org/vault/0xce508465b243216fcf372d3146fd62e8f7a7b8e2",
-          "address": "0xce508465b243216fcf372d3146fd62e8f7a7b8e2",
-          "chain": "HYPEREVM",
-          "manager": "Hyperbolic",
-          "return": 0.022459,
-          "max_drawdown": -0.005894,
-          "tvl_usd": 1704061.66,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Sigma",
-          "url": "https://dhedge.org/vault/0x117cd779caa9c6d6622858cb39b9b51fa436a64c",
-          "address": "0x117cd779caa9c6d6622858cb39b9b51fa436a64c",
-          "chain": "BASE",
-          "manager": "Yomagi",
-          "return": -0.261607,
-          "max_drawdown": -0.275772,
-          "tvl_usd": 1099483.52,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "4Year-Cycle Maximizer",
-          "url": "https://dhedge.org/vault/0x93f4a36a0103ea7e2775fbb7875eeb79c91dc60c",
-          "address": "0x93f4a36a0103ea7e2775fbb7875eeb79c91dc60c",
-          "chain": "OPTIMISM",
-          "manager": "Prosocial Tribe",
-          "return": -0.232118,
-          "max_drawdown": -0.247874,
-          "tvl_usd": 636540.93,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -24026,54 +24450,12 @@
           "address": "0x8c068d7033d66c4aacab25ce8219e5688c60155f",
           "chain": "ARBITRUM",
           "manager": "Toros",
-          "return": -0.001375,
-          "max_drawdown": -0.003462,
-          "tvl_usd": 436412.7,
+          "return": -0.006128,
+          "max_drawdown": -0.008386,
+          "tvl_usd": 434335.89,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Bitcoin Covered Call",
-          "url": "https://dhedge.org/vault/0x2fbadd08ade2e8a24cf1fe3a58fe918336b39a72",
-          "address": "0x2fbadd08ade2e8a24cf1fe3a58fe918336b39a72",
-          "chain": "ARBITRUM",
-          "manager": "Toros",
-          "return": -0.202498,
-          "max_drawdown": -0.217431,
-          "tvl_usd": 408095.28,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "TM-BOT",
-          "url": "https://dhedge.org/vault/0x34cbbf3ff6cf9d1b908832a669a721e73c0846b9",
-          "address": "0x34cbbf3ff6cf9d1b908832a669a721e73c0846b9",
-          "chain": "ARBITRUM",
-          "manager": "ALGORIA CAPITAL",
-          "return": -0.18181,
-          "max_drawdown": -0.203028,
-          "tvl_usd": 404047.15,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Ever Growing Fund",
-          "url": "https://dhedge.org/vault/0xc34f0ec9d7f9e399d3d4902f65b3fb4de19a9566",
-          "address": "0xc34f0ec9d7f9e399d3d4902f65b3fb4de19a9566",
-          "chain": "ARBITRUM",
-          "manager": "EGee Cap",
-          "return": -0.205998,
-          "max_drawdown": -0.22452,
-          "tvl_usd": 322766.89,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -24082,12 +24464,12 @@
           "address": "0xede61eefa4850b459e3b09fe6d8d371480d6ff00",
           "chain": "BASE",
           "manager": "Toros",
-          "return": 0.003141,
-          "max_drawdown": 0.0,
-          "tvl_usd": 286990.89,
+          "return": 0.003731,
+          "max_drawdown": -0.000146,
+          "tvl_usd": 287159.65,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -24096,26 +24478,12 @@
           "address": "0x1ec50880101022c11530a069690f5446d1464592",
           "chain": "OPTIMISM",
           "manager": "Toros",
-          "return": 0.003506,
+          "return": 0.00489,
           "max_drawdown": -0.000951,
-          "tvl_usd": 213750.3,
+          "tvl_usd": 213998.82,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Ethereum Yield",
-          "url": "https://dhedge.org/vault/0x43da9b0ab53242c55a9ff9c722ffc2a373d639c7",
-          "address": "0x43da9b0ab53242c55a9ff9c722ffc2a373d639c7",
-          "chain": "ARBITRUM",
-          "manager": "Torŏs",
-          "return": -0.25723,
-          "max_drawdown": -0.274718,
-          "tvl_usd": 213574.08,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -24124,54 +24492,12 @@
           "address": "0x678569fc403ea2ba46b549a4d0e15e883d7cadf5",
           "chain": "ARBITRUM",
           "manager": "Torŏs",
-          "return": 0.002926,
-          "max_drawdown": 0.0,
-          "tvl_usd": 206134.86,
+          "return": 0.003848,
+          "max_drawdown": -9.9e-05,
+          "tvl_usd": 148797.97,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Xeron",
-          "url": "https://dhedge.org/vault/0x82ad6ed56b110de24518ce0ac0e6196dd23558ab",
-          "address": "0x82ad6ed56b110de24518ce0ac0e6196dd23558ab",
-          "chain": "POLYGON",
-          "manager": "Julien0912",
-          "return": -0.113671,
-          "max_drawdown": -0.124191,
-          "tvl_usd": 190473.29,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "4 Year Cycle Maximizer BTC",
-          "url": "https://dhedge.org/vault/0x4be289a411e45bdcece1b3edbabdfbbe9e4eaab9",
-          "address": "0x4be289a411e45bdcece1b3edbabdfbbe9e4eaab9",
-          "chain": "BASE",
-          "manager": "Prosocial Tribe",
-          "return": -0.209971,
-          "max_drawdown": -0.222144,
-          "tvl_usd": 125305.62,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Pelican Balanced Growth Fund",
-          "url": "https://dhedge.org/vault/0x9aabc871aec4975fc16567b7a454da92b15fd492",
-          "address": "0x9aabc871aec4975fc16567b7a454da92b15fd492",
-          "chain": "ARBITRUM",
-          "manager": "Pelican Prosperity Partners",
-          "return": -0.061302,
-          "max_drawdown": -0.065275,
-          "tvl_usd": 119761.78,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
@@ -24180,82 +24506,26 @@
           "address": "0xb9243c495117343981ec9f8aa2abffee54396fc0",
           "chain": "OPTIMISM",
           "manager": "Toros",
-          "return": 0.002663,
-          "max_drawdown": 0.0,
-          "tvl_usd": 67031.55,
+          "return": 0.003227,
+          "max_drawdown": -8.7e-05,
+          "tvl_usd": 67069.27,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         },
         {
-          "name": "MBF System",
-          "url": "https://dhedge.org/vault/0x04139cd6aeb58f579713c1d6585ca93265800d1a",
-          "address": "0x04139cd6aeb58f579713c1d6585ca93265800d1a",
+          "name": "Bitcoin Bear 2X",
+          "url": "https://dhedge.org/vault/0x3e63f81b3aa4e821392fccdabdd7d0c960c0235e",
+          "address": "0x3e63f81b3aa4e821392fccdabdd7d0c960c0235e",
           "chain": "ARBITRUM",
-          "manager": "Marigona B.",
-          "return": -0.021002,
-          "max_drawdown": -0.023156,
-          "tvl_usd": 65664.12,
+          "manager": "Toros",
+          "return": 1.115254,
+          "max_drawdown": -0.135808,
+          "tvl_usd": 56225.43,
           "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "COF 2036",
-          "url": "https://dhedge.org/vault/0x43b68fffc8f0cf02c5be00da16a283ed86f68942",
-          "address": "0x43b68fffc8f0cf02c5be00da16a283ed86f68942",
-          "chain": "BASE",
-          "manager": "Olavo de Carvalho",
-          "return": -0.284602,
-          "max_drawdown": -0.299886,
-          "tvl_usd": 60816.05,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Ibex Capital",
-          "url": "https://dhedge.org/vault/0x883de09e799bdb15e5a68b2efbcd1f60a1358242",
-          "address": "0x883de09e799bdb15e5a68b2efbcd1f60a1358242",
-          "chain": "POLYGON",
-          "manager": "Ibex Capital",
-          "return": -0.219854,
-          "max_drawdown": -0.234703,
-          "tvl_usd": 53475.72,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Nomiks Stable",
-          "url": "https://dhedge.org/vault/0xd2834a8464a7c08f295128bef4d19d6d7144ef13",
-          "address": "0xd2834a8464a7c08f295128bef4d19d6d7144ef13",
-          "chain": "POLYGON",
-          "manager": "Nomiks",
-          "return": -0.00131,
-          "max_drawdown": -0.003033,
-          "tvl_usd": 51667.54,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
-          "venue": "dhedge"
-        },
-        {
-          "name": "Frontier Digital (Base)",
-          "url": "https://dhedge.org/vault/0x48cac7c9677741de613534b1dcde1dff934fe4ac",
-          "address": "0x48cac7c9677741de613534b1dcde1dff934fe4ac",
-          "chain": "BASE",
-          "manager": "Alex",
-          "return": -0.031468,
-          "max_drawdown": -0.032433,
-          "tvl_usd": 50002.08,
-          "window_from": "2026-11-07",
-          "window_to": "2026-11-30",
-          "days": 23,
+          "window_to": "2026-12-07",
+          "days": 30,
           "venue": "dhedge"
         }
       ],
